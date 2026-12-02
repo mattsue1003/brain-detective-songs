@@ -177,6 +177,16 @@ h1 em{font-style:normal;color:var(--red)}
 @media (orientation:portrait) and (max-width:700px){#rot{display:block}}
 button:focus-visible,.opt:focus-visible,a:focus-visible{outline:5px solid var(--gold);outline-offset:3px}
 .kgo.on{background:var(--red)!important}
+.ytbox{position:absolute;right:64px;top:40px;width:250px;height:141px;border-radius:16px;overflow:hidden;background:#000;display:none;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:2}
+.ytbox.on{display:block}
+.ytbox iframe{width:100%;height:100%;border:0}
+.gprompt{flex:1;font-size:34px;font-weight:800;color:var(--navy);line-height:1.3}
+.gprompt.go{color:var(--red);animation:pulse .6s 4 alternate}
+.ch.lit{color:var(--red);transform:translateY(-8px) scale(1.06)}
+.ch{transition:transform .15s,color .15s}
+.ch.sung{color:#C98A1A}
+.lyric.locked .ch{cursor:default}
+.sybtn.on{background:var(--red)!important}
 /* nav */
 #nav{position:absolute;left:0;right:0;bottom:0;height:78px;background:rgba(31,42,68,.96);display:flex;align-items:center;gap:14px;padding:0 24px;color:#fff;z-index:10}
 #nav button{font:inherit;font-size:28px;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:14px;padding:8px 22px;cursor:pointer;font-weight:700}
@@ -264,11 +274,11 @@ const S=[
 {t:"guess",id:"1228976360",song:"路邊的野花不要採",singer:"鄧麗君",y:"1973",opts:["夜來香","小村之戀","路邊的野花不要採"],q:"出遠門的時候，家人最常叮嚀您什麼？",note:"輕快俏皮的一首。揭曉後問：<b>以前另一半出門，您都交代什麼？</b>"},
 {t:"guess",id:"1694843098",song:"舞女",singer:"陳小雲",y:"1984",opts:["舞女","惜別的海岸","半醉半清醒"],q:"年輕的時候去舞廳跳過舞嗎？",note:"前奏一下就很多人會唱。可以請大家坐著擺擺手、搖一搖，當作小小的律動。"},
 {t:"guess",id:"1679514019",song:"祝你幸福",singer:"鳳飛飛",y:"1972",opts:["掌聲響起","祝你幸福","明天會更好"],q:"您最想祝福誰？想對他說什麼？",note:"任務一的最後一首。揭曉後請大家<b>對著鏡頭說一句祝福的話</b>，再進入任務二。"},
-{t:"sec",m:1,note:"任務二：歌詞錯字偵查。螢幕上的歌詞<b>藏了一個錯</b>。先唸一次歌詞，再播音樂，請大家<b>邊聽邊看</b>，發現哪裡怪怪的就喊「有鬼！」，再點那個字揭曉。"},
-{t:"spot",id:"1443280320",song:"甜蜜蜜",singer:"鄧麗君",y:"1979",lines:[["甜蜜蜜，","你笑得","甜蜜蜜"],["好像","花兒","開在","秋風裡"]],bad:[1,3],fix:"春風裡",note:"答案：<b>秋風裡 → 春風裡</b>。如果沒人發現，就請大家一起慢慢唸「好像花兒開在……」，讓長輩自己唱出春風。"},
-{t:"spot",id:"6781352225",song:"心事誰人知",singer:"沈文程",y:"1982",lines:[["男性","不是無","目屎，"],["只是","不敢","哭出來"]],bad:[1,2],fix:"流出來",note:"答案：<b>哭出來 → 流出來</b>。台語原詞「只是不敢流出來」。可以順便問男性長輩：<b>以前男人真的不能哭嗎？</b>"},
-{t:"spot",id:"1694467560",song:"掌聲響起",singer:"鳳飛飛",y:"1986",lines:[["孤獨","坐在","這舞台，"],["聽到","掌聲","響起來"]],bad:[0,1],fix:"站在",note:"答案：<b>坐在 → 站在</b>。這次錯在前面，考大家一開始有沒有專心。揭曉後替今天每位長輩拍拍手：<b>大家都是舞台上的主角！</b>"},
-{t:"spot",id:"1694495960",song:"我是一片雲",singer:"鳳飛飛",y:"1977",lines:[["我是","一片雲，","天空","是我家"],["朝迎","旭日昇，","暮送","月亮下"]],bad:[1,3],fix:"夕陽下",note:"答案：<b>月亮下 → 夕陽下</b>（早上迎日出、傍晚送夕陽）。最後一題可以請大家先自己找，再播音樂驗證。"},
+{t:"sec",m:1,note:"任務二：歌詞錯字偵查。螢幕上的歌詞<b>藏了一個錯</b>。按「▶ 播放歌曲」，歌會從這一句開始唱，<b>字會跟著歌聲一個一個亮起來</b>，唱完自動停。音樂停了再問大家：「哪裡跟唱的不一樣？」喊「有鬼！」再點那個字揭曉。沒聽清楚可以按「再聽一次」。"},
+{t:"spot",yt:"Uc7MYu0BRdg",t0:6.8,t1:21.0,cues:[8.48,11.96,14.08,15.56,17.58,18.74,19.58],id:"1443280320",song:"甜蜜蜜",singer:"鄧麗君",y:"1979",lines:[["甜蜜蜜，","你笑得","甜蜜蜜"],["好像","花兒","開在","秋風裡"]],bad:[1,3],fix:"春風裡",note:"答案：<b>秋風裡 → 春風裡</b>。如果沒人發現，就請大家一起慢慢唸「好像花兒開在……」，讓長輩自己唱出春風。"},
+{t:"spot",yt:"So85L8PmeLw",t0:90.3,t1:103.4,cues:[92.3,94.54,96.1,97.9,99.6,100.9],id:"6781352225",song:"心事誰人知",singer:"沈文程",y:"1982",lines:[["男性","不是無","目屎，"],["只是","不敢","哭出來"]],bad:[1,2],fix:"流出來",note:"答案：<b>哭出來 → 流出來</b>。台語原詞「只是不敢流出來」。可以順便問男性長輩：<b>以前男人真的不能哭嗎？</b>"},
+{t:"spot",yt:"q29VsOdF-p0",t0:12.6,t1:22.4,cues:[14.46,16.26,17.04,18.36,19.98,20.76],id:"1694467560",song:"掌聲響起",singer:"鳳飛飛",y:"1986",lines:[["孤獨","坐在","這舞台，"],["聽到","掌聲","響起來"]],bad:[0,1],fix:"站在",note:"答案：<b>坐在 → 站在</b>。這次錯在前面，考大家一開始有沒有專心。揭曉後替今天每位長輩拍拍手：<b>大家都是舞台上的主角！</b>"},
+{t:"spot",yt:"x3Vlg9VCEdk",t0:14.6,t1:43.4,cues:[16.74,18.0,23.1,25.9,30.56,32.84,37.46,40.24],id:"1694495960",song:"我是一片雲",singer:"鳳飛飛",y:"1977",lines:[["我是","一片雲，","天空","是我家"],["朝迎","旭日昇，","暮送","月亮下"]],bad:[1,3],fix:"夕陽下",note:"答案：<b>月亮下 → 夕陽下</b>（早上迎日出、傍晚送夕陽）。最後一題可以請大家先自己找，再播音樂驗證。"},
 {t:"web",note:"<b>今天最重要的主活動！</b>畫面中間就是「台灣金曲猜歌」網頁，可以直接在簡報裡玩（若顯示不出來，按右邊「開新視窗玩」）。先問大家年輕時最愛聽誰的歌，依回答選組：<b>台語金曲、鄧麗君特輯、鳳飛飛特輯、國語年代</b>。按 ▶ 播前奏，請長輩舉手、唱出來，各據點工作人員開麥回報。玩到盡興再回簡報。請大家掃 QR code，回家跟孫子一起玩。"},
 {t:"web",url:"https://mattsue1003.github.io/song-lyrics-guess/",qr:"qr-song-lyrics-guess.svg",title:"看歌詞猜老歌",lead:"螢幕出現<b>一句歌詞</b>，猜猜是哪一首歌？<br>猜到就大聲唱下一句！",note:"第二個網頁遊戲：<b>看歌詞猜老歌</b>。講師用台語把歌詞慢慢唸一次，再請大家猜歌名；猜對的人帶頭唱下一句。這一關是在幫下一個任務「歌詞三選一」暖身：先看字、再想旋律。若嵌入畫面出不來，按「開新視窗玩」。"},
 {t:"sec",m:2,note:"任務三：歌詞三選一。歌詞少了一段，三個答案<b>都說得通</b>，要靠記憶和推理。先讓大家比手指 1、2、3，再播音樂對答案。"},
@@ -276,11 +286,11 @@ const S=[
 {t:"pick",id:"1694476858",song:"補破網",singer:"鳳飛飛 演唱",y:"1948 創作",pre:"見著網，目眶",post:"，破甲即大孔",opts:["濕","酸","紅"],ans:2,note:"答案：<b>紅</b>。「見著網，目眶紅」。補破網是戰後的台語經典，可以聊：<b>以前家裡有人討海、補漁網嗎？</b>"},
 {t:"pick",id:"1474357224",song:"外婆的澎湖灣",singer:"潘安邦",y:"1979",pre:"那是外婆拄著",post:"，將我手輕輕挽",opts:["杖","傘","竹"],ans:0,note:"答案：<b>杖</b>（拄著拐杖）。可以問：<b>小時候最常跟誰在一起？外公外婆還是阿公阿嬤？</b>"},
 {t:"pick",id:"1442291524",song:"小城故事",singer:"鄧麗君",y:"1979",pre:"看似一幅",post:"，聽像一首歌",opts:["詩","畫","景"],ans:1,note:"答案：<b>畫</b>。「看似一幅畫，聽像一首歌」。三個答案都很美，正好練習用耳朵記憶來判斷。"},
-{t:"sec",m:3,note:"任務四：關鍵字接唱。按「▶ 音樂＋歌詞開始」，歌詞會一個字一個字跳動，<b>跳到空格時音樂自動停下來</b>，大家一起把空格唱出來，再點「揭曉答案」。跳動是固定節拍（可選慢、中、快），<b>不一定剛好對上歌聲</b>，講師帶著大家用唸的或清唱跟上即可。線上課請各據點開麥一起唱，最熱鬧的一關。"},
-{t:"sing",id:"379805011",song:"世界第一等",singer:"伍佰",y:"1998",pre:"若欲講博感情，我是",word:"世界第一等",post:"",note:"答案：<b>世界第一等</b>。唱完請大家互相比個讚：<b>「你是世界第一等！」</b>"},
-{t:"sing",id:"1444043114",song:"何日君再來",singer:"鄧麗君",y:"1978",pre:"好花不常開，好景不常",word:"在",post:"",note:"答案：<b>在</b>。這首前奏一出來很多長輩就會跟著唱，讓他們唱完一整句。"},
-{t:"sing",id:"1442651201",song:"酒干倘賣無",singer:"蘇芮",y:"1983",pre:"沒有天哪有地，沒有地哪有",word:"家",post:"",note:"答案：<b>家</b>。可以聊：<b>以前巷子裡收酒矸的人怎麼喊？</b>（「有酒矸通賣無？」）請長輩模仿喊一次，很有氣氛。"},
-{t:"sing",id:"718073097",song:"車站",singer:"張秀卿",y:"1999",pre:"火車已經到",word:"車站",post:"，阮的心頭漸漸重",note:"最後一題。答案：<b>車站</b>。唱完可以問：<b>您記得最難忘的一次送別是在哪個車站？</b>"},
+{t:"sec",m:3,note:"任務四：關鍵字接唱。按「▶ 播放歌曲」，歌會從這一句開始唱，<b>字跟著歌聲一個一個亮起來，唱到空格前音樂自動停</b>。請大家一起把空格唱出來，再點「揭曉答案」，音樂會接著把答案唱出來。線上課請各據點開麥一起唱，最熱鬧的一關。"},
+{t:"sing",yt:"jPu3u8kfxCw",t0:77.5,tb:84.04,t1:86.6,cues:[79.48,80.28,80.66,81.58,81.92,82.34,82.6,82.9,83.4],id:"379805011",song:"世界第一等",singer:"伍佰",y:"1998",pre:"若欲講博感情，我是",word:"世界第一等",post:"",note:"答案：<b>世界第一等</b>。唱完請大家互相比個讚：<b>「你是世界第一等！」</b>"},
+{t:"sing",yt:"7guSDkKIpX0",t0:29.9,tb:40.76,t1:42.6,cues:[31.92,33.32,33.92,34.46,35.18,35.9,36.26,38.7,39.5,40.12],id:"1444043114",song:"何日君再來",singer:"鄧麗君",y:"1978",pre:"好花不常開，好景不常",word:"在",post:"",note:"答案：<b>在</b>。這首前奏一出來很多長輩就會跟著唱，讓他們唱完一整句。"},
+{t:"sing",yt:"HhO7NqVLLFc",t0:49.5,tb:58.56,t1:59.9,cues:[51.3,51.9,52.46,53.3,53.64,54.36,55.3,56.22,56.6,56.96,57.38,57.96],id:"1442651201",song:"酒干倘賣無",singer:"蘇芮",y:"1983",pre:"沒有天哪有地，沒有地哪有",word:"家",post:"",note:"答案：<b>家</b>。可以聊：<b>以前巷子裡收酒矸的人怎麼喊？</b>（「有酒矸通賣無？」）請長輩模仿喊一次，很有氣氛。"},
+{t:"sing",yt:"FbqwJeERWNA",t0:38.8,tb:44.4,t1:50.8,cues:[40.84,42.04,42.48,43.1,43.72,46.0,46.3,46.7,47.04,47.64,48.56,49.12,49.58],id:"718073097",song:"車站",singer:"張秀卿",y:"1999",pre:"火車已經到",word:"車站",post:"，阮的心頭漸漸重",note:"最後一題。答案：<b>車站</b>。唱完可以問：<b>您記得最難忘的一次送別是在哪個車站？</b>"},
 {t:"recap",note:"回顧四個任務練到的大腦能力，<b>肯定長輩：「大家記得的歌詞比年輕人還多！」</b>回家作業：每天唱一首老歌，唱給家人、孫子聽，下一頁有猜歌網頁的 QR code 可以帶回家玩。"},
 {t:"end",note:"感謝大家！再次邀請<b>按讚追蹤粉專</b>（點左邊或掃 QR code），也請在 WaCare 討論區留言：<b>今天哪一首歌最有感覺？</b>"}
 ];
@@ -303,9 +313,9 @@ S.forEach((s,i)=>{
  else if(s.t==="rules"){h=`<span class="tag">📋 偵探守則</span><h1>四個手勢，大家一起來</h1><div class="g2x2">${[["🙋","知道就舉手","聽到熟悉的歌，直接唱出來！"],["☝️","比手指 1・2・3","選答案，用手指頭告訴我"],["🔍","喊「有鬼！」","看到歌詞怪怪的，馬上喊出來"],["😄","答錯笑一笑","猜錯也沒關係，有動腦就贏"]].map(r=>`<div class="rule"><div class="ic">${r[0]}</div><div><b>${r[1]}</b><span>${r[2]}</span></div></div>`).join("")}</div>`}
  else if(s.t==="sec"){const m=M[s.m];d.classList.add("sec");d.style.setProperty("--c",m.c);h=`<div class="ic">${m.ic}</div><div class="no">${m.no}</div><div class="nm">${m.nm}</div><div class="how">${m.how}</div><div class="br">🧠 ${m.br}</div>`}
  else if(s.t==="guess"){const gi=S.slice(0,i+1).filter(x=>x.t==="guess").length,gn=S.filter(x=>x.t==="guess").length;h=`<div class="qtop"><span class="tag">🎵 任務一・聽歌猜歌名　${gi} / ${gn}</span></div><h1>這是哪一首歌？比手指 1・2・3</h1>${playRow(s,i)}<div class="opts">${s.opts.map((o,k)=>`<div class="opt" data-k="${k}"><span class="n">${k+1}</span>${o}</div>`).join("")}</div>${infoBox(s)}`}
- else if(s.t==="spot"){h=`<div class="qtop"><span class="tag">🔍 任務二・錯字偵查</span></div><h1>歌詞裡藏了<em>一個錯</em>，是哪裡？</h1>${playRow(s,i)}<div class="lyric">${s.lines.map((ln,a)=>`<div class="ln">${ln.map((w,b)=>`<span class="ch" data-a="${a}" data-b="${b}">${w}</span>`).join("")}</div>`).join("")}</div>${infoBox(s)}`}
+ else if(s.t==="spot"){h=`<div class="qtop"><span class="tag">🔍 任務二・錯字偵查</span></div><h1>歌詞裡藏了<em>一個錯</em>，是哪裡？</h1><div class="ytbox"></div><div class="play"><button class="btn sybtn">▶ 播放歌曲</button><div class="gprompt">先聽歌：字會跟著歌聲亮起來，注意哪裡不一樣</div><button class="btn yt skipb">不聽歌，直接猜</button></div><div class="lyric">${s.lines.map((ln,a)=>`<div class="ln">${ln.map((w,b)=>`<span class="ch" data-a="${a}" data-b="${b}">${w}</span>`).join("")}</div>`).join("")}</div>${infoBox(s)}`}
  else if(s.t==="pick"){h=`<div class="qtop"><span class="tag">🧩 任務三・歌詞三選一</span></div><h1>空格裡應該是哪一個？</h1>${playRow(s,i)}<div class="fillline" style="margin:6px 0 22px">${s.pre}<span class="blank">？</span>${s.post}</div><div class="opts">${s.opts.map((o,k)=>`<div class="opt" data-k="${k}"><span class="n">${k+1}</span>${o}</div>`).join("")}</div><div class="reveal"><button class="btn sec2 elim">🧩 先排除一個</button></div>${infoBox(s)}`}
- else if(s.t==="sing"){const tok=x=>[...x].map(c=>`<span class="kc">${c}</span>`).join("");h=`<div class="qtop"><span class="tag">🎤 任務四・關鍵字接唱</span></div><h1>跟著跳動的字唱，停下來的地方<em>大家接唱</em>！</h1><div class="play"><button class="btn kgo">▶ 音樂＋歌詞開始</button><span class="tip">速度</span><button class="btn yt spd" data-v="650">慢</button><button class="btn yt spd" data-v="480">中</button><button class="btn yt spd" data-v="340">快</button><button class="btn yt" onclick="window.open('${yt(s)}','_blank')">YouTube ↗</button></div><div class="lyric"><div class="fillline kline">${tok(s.pre)}<span class="blank" data-w="${s.word}">${"＿".repeat([...s.word].length)}</span>${tok(s.post)}</div></div><div class="reveal"><button class="btn rv">🎤 揭曉答案</button></div>${infoBox(s)}`}
+ else if(s.t==="sing"){const tok=x=>[...x].map(c=>`<span class="kc">${c}</span>`).join("");s.npre=[...s.pre].length;h=`<div class="qtop"><span class="tag">🎤 任務四・關鍵字接唱</span></div><h1>字亮到哪唱到哪，音樂停了<em>大家接唱</em>！</h1><div class="ytbox"></div><div class="play"><button class="btn sybtn">▶ 播放歌曲</button><div class="gprompt">跟著亮起來的字一起唱，音樂會停在空格前面</div></div><div class="lyric"><div class="fillline kline">${tok(s.pre)}<span class="blank" data-w="${s.word}">${"＿".repeat([...s.word].length)}</span>${tok(s.post)}</div></div><div class="reveal"><button class="btn rv">🎤 揭曉答案</button></div>${infoBox(s)}`}
  else if(s.t==="recap"){h=`<span class="tag">🏆 偵探社結案報告</span><h1>今天全場拿到 <em><span class="stc">0</span> 顆星</em>！</h1><div class="g4">${M.map(m=>`<div class="mc" style="--c:${m.c}"><div class="ic">${m.ic}</div><div class="nm">${m.nm}</div><div class="br">🧠 ${m.br}</div></div>`).join("")}</div><div class="lead" style="margin:22px 0 0;text-align:center">回家作業：<b>每天唱一首老歌</b>，唱給家人聽，或跟孫子一起玩猜歌！</div>`}
  else if(s.t==="end"){h=`<span class="tag">🙏 謝謝大家</span><h1>歡迎加入粉專，下次再一起動動腦！</h1><div class="end"><a class="qrbox" href="${FB}" target="_blank" rel="noopener"><img src="qr-fb.svg" alt="粉專 QR code"><b>鍾孟修Matt-職能治療師 粉專</b><p>按讚・追蹤・分享<br>每天都有教案與衛教</p><span class="go">點我前往粉專 ↗</span></a><div class="recap"><div class="big-star">今天的大腦偵探</div><div>🎵 聽歌猜歌名 <b>記憶</b></div><div>🔍 錯字偵查 <b>專注</b></div><div>🧩 三選一 <b>推理</b></div><div>🎤 關鍵字接唱 <b>說出來</b></div><div class="big-star" style="font-size:44px">💬 討論區留言：<br>今天最有感覺的是哪一首？</div></div><a class="qrbox" href="${GAME}" target="_blank" rel="noopener"><img src="qr-pop-song-guess.svg" alt="猜歌網頁 QR code"><b>回家也能玩<br>台灣金曲猜歌 300 首</b><p>台語、國語、鄧麗君、鳳飛飛</p><span class="go" style="background:var(--navy)">點我開始猜歌 ↗</span></a></div>`}
  d.innerHTML=h;d.dataset.i=i;el.appendChild(d);
@@ -342,9 +352,13 @@ document.addEventListener("click",e=>{
   if(s.t==="pick"){const bl=sl.querySelector(".blank");bl.textContent=s.opts[ans]}
   setTimeout(()=>{if(k===ans){star();pop("🎉","答對了！",`${s.t==="guess"?"《"+s.song+"》":"「"+s.pre+s.opts[ans]+s.post+"」"}`)}else pop("💡",`答案是「${s.t==="guess"?s.song:s.opts[ans]}」`,"沒關係，再聽一次就記住了！");sl.querySelector(".info").classList.add("on")},700);return}
  const ch=e.target.closest(".ch");
- if(ch){const sl=ch.closest(".slide"),s=S[+sl.dataset.i];if(sl.dataset.done)return;const a=+ch.dataset.a,b=+ch.dataset.b;
+ if(ch){const sl=ch.closest(".slide"),s=S[+sl.dataset.i];if(sl.dataset.done)return;if(!sl.dataset.heard){const g=sl.querySelector(".gprompt");g.textContent="先按「▶ 播放歌曲」聽一次，音樂停了再來抓！";g.classList.remove("go");void g.offsetWidth;g.classList.add("go");return}const a=+ch.dataset.a,b=+ch.dataset.b;
   if(a===s.bad[0]&&b===s.bad[1]){sl.dataset.done=1;ch.classList.add("bad");ch.innerHTML+=`<span class="fix">✔ ${s.fix}</span>`;star();setTimeout(()=>{pop("🕵️","抓到了！有鬼！",`「${ch.textContent.replace("✔ "+s.fix,"")}」應該是「${s.fix}」`);sl.querySelector(".info").classList.add("on")},700)}
   else{ch.classList.add("miss");setTimeout(()=>ch.classList.remove("miss"),1100)}return}
+ const sy=e.target.closest(".sybtn");
+ if(sy){const sl=sy.closest(".slide");if(ytSl===sl){ytKill();return}syncPlay(sl);return}
+ const sk=e.target.closest(".skipb");
+ if(sk){const sl=sk.closest(".slide");ytKill();heard(sl);return}
  const sp=e.target.closest(".spd");
  if(sp){const sl=sp.closest(".slide");sl.dataset.spd=sp.dataset.v;sl.querySelectorAll(".spd").forEach(b=>b.classList.toggle("sel",b===sp));return}
  const kg=e.target.closest(".kgo");
@@ -368,12 +382,29 @@ let camStream=null;
 async function camStart(sl){try{if(!camStream)camStream=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:1280},height:{ideal:720}},audio:false});attachCam()}catch(err){pop("📷","鏡頭打不開","請在瀏覽器網址列左邊允許使用相機，再按一次")}}
 function attachCam(){document.querySelectorAll(".camf").forEach(c=>{const v=c.querySelector("video");const on=!!camStream;if(on&&v.srcObject!==camStream){v.srcObject=camStream;v.play().catch(()=>{})}c.querySelector(".ph").style.display=on?"none":"flex"})}
 function camStop(){if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null}document.querySelectorAll(".camf video").forEach(v=>v.srcObject=null);attachCam()}
+// ---- YouTube 同步播放（任務二、任務四）----
+let ytReady=null,ytp=null,ytTimer=0,ytSl=null;
+function ytApi(){return ytReady||(ytReady=new Promise((res,rej)=>{window.onYouTubeIframeAPIReady=()=>res();const t=document.createElement("script");t.src="https://www.youtube.com/iframe_api";t.onerror=()=>{ytReady=null;rej()};document.head.appendChild(t)}))}
+function ytKill(){clearInterval(ytTimer);if(ytp){try{ytp.destroy()}catch(e){}ytp=null}if(ytSl){const b=ytSl.querySelector(".sybtn");b.classList.remove("on");b.textContent=ytSl.dataset.heard?"↻ 再聽一次":b.dataset.l||"▶ 播放歌曲";ytSl.querySelector(".ytbox").classList.remove("on");ytSl.querySelectorAll(".lit,.kc.on").forEach(x=>x.classList.remove("lit","on"));ytSl=null}}
+function heard(sl){sl.dataset.heard=1;const g=sl.querySelector(".gprompt");if(S[+sl.dataset.i].t==="spot"&&!sl.dataset.done){g.textContent="🔍 音樂停了！哪一個地方跟唱的不一樣？點它！";g.classList.add("go")}if(S[+sl.dataset.i].t==="sing"){g.textContent=sl.dataset.done?"👏 唱得好！可以再聽一次":"跟著亮起來的字一起唱，音樂會停在空格前面";g.classList.remove("go")}const sk=sl.querySelector(".skipb");if(sk)sk.style.display="none";sl.querySelector(".sybtn").textContent="↻ 再聽一次"}
+async function syncPlay(sl,from){const s=S[+sl.dataset.i];ytKill();stopAu();ytSl=sl;const b=sl.querySelector(".sybtn");if(!b.dataset.l)b.dataset.l=b.textContent;b.classList.add("on");b.textContent="⏹ 停止";
+ try{await ytApi()}catch(e){ytKill();pop("🎧","影片載入不了","請檢查網路；也可以按「不聽歌，直接猜」");return}
+ if(ytSl!==sl)return;const box=sl.querySelector(".ytbox");box.innerHTML="<div></div>";box.classList.add("on");const st=from==null?s.t0:from;
+ ytp=new YT.Player(box.firstChild,{videoId:s.yt,width:"100%",height:"100%",playerVars:{start:Math.floor(st),autoplay:1,controls:0,rel:0,playsinline:1,disablekb:1},events:{onReady:e=>{e.target.seekTo(st,true);e.target.playVideo()},onError:()=>{ytKill();pop("🎧","這支影片放不出來","請按「不聽歌，直接猜」，或由講師清唱")}}});
+ const tick=()=>{if(!ytp||!ytp.getCurrentTime)return;const t=ytp.getCurrentTime();
+  if(s.t==="spot"){const els=[...sl.querySelectorAll(".ch")];let k=-1;s.cues.forEach((c,n)=>{if(t>=c)k=n});els.forEach((x,n)=>{x.classList.toggle("lit",n===k&&t<s.t1);x.classList.toggle("sung",n<k)});
+   if(t>=s.t1){els.forEach(x=>x.classList.remove("lit","sung"));ytKill();heard(sl)}}
+  else{const els=[...sl.querySelectorAll(".kline .kc")];const bl=sl.querySelector(".blank");els.forEach((x,n)=>{const c=s.cues[n];if(c==null)return;const nx=n===s.npre-1?s.tb:(s.cues[n+1]==null?s.t1:s.cues[n+1]);x.classList.toggle("on",t>=c&&t<nx);x.classList.toggle("done",t>=nx)});
+   if(!sl.dataset.done&&t>=s.tb-0.12){ytp.pauseVideo();clearInterval(ytTimer);bl.classList.add("sing");const g=sl.querySelector(".gprompt");g.textContent="🎤 音樂停了！大家一起把空格唱出來！";g.classList.remove("go");void g.offsetWidth;g.classList.add("go");
+    sl._resume=()=>{sl._resume=null;if(!ytp||ytSl!==sl)return;g.textContent="🎵 聽聽看原唱怎麼唱！";ytp.seekTo(Math.max(s.t0,s.tb-0.3),true);ytp.playVideo();ytTimer=setInterval(tick,60)}}
+   else if(t>=s.t1){els.forEach(x=>x.classList.remove("on"));ytKill();heard(sl)}}};
+ ytTimer=setInterval(tick,60)}
 function pop(e,h,d){const p=document.getElementById("pop");p.querySelector(".e").textContent=e;p.querySelector(".h").textContent=h;p.querySelector(".d").textContent=d;p.classList.add("on")}
 let stars=0;function star(){stars++;document.getElementById("st").textContent=stars;document.querySelectorAll(".stc").forEach(x=>x.textContent=stars)}
 document.getElementById("plus").onclick=star;document.getElementById("minus").onclick=()=>{if(stars>0){stars-=2;star()}};
 // nav
 let cur=0;const slides=[...document.querySelectorAll(".slide")];
-function go(n){n=Math.max(0,Math.min(slides.length-1,n));stopAu();clearTimeout(kTimer);slides[cur].querySelectorAll(".vid.on").forEach(v=>{const a=STARS[S[cur].k];v.innerHTML=`<div class="poster replay"><img src="https://i.ytimg.com/vi/${a.yt}/hqdefault.jpg" alt=""><span>▶ 再聽一次</span></div>`});slides[cur].querySelectorAll(".mus").forEach(m=>{if(m.querySelector("iframe"))m.innerHTML=`<img src="https://i.ytimg.com/vi/${m.dataset.yt}/mqdefault.jpg" alt=""><div class="pl">▶ 播放音樂</div>`});slides[cur].querySelectorAll(".ytf .v").forEach(v=>{if(v.querySelector("iframe"))v.innerHTML=`<img src="https://i.ytimg.com/vi/${v.dataset.yt}/hqdefault.jpg" alt=""><div class="pl">▶</div>`});document.getElementById("pop").classList.remove("on");if(n!==cur)slides[cur].querySelectorAll("iframe[data-src]").forEach(f=>{f.src="about:blank";f.dataset.on="0"});closeToc();slides[cur].classList.remove("on");cur=n;slides[cur].classList.add("on");slides[cur].querySelectorAll("iframe[data-src]").forEach(f=>{if(f.dataset.on!=="1"){f.src=f.dataset.src;f.dataset.on="1"}});if(S[cur].t!=="yt"&&camStream)camStop();document.getElementById("pg").textContent=(cur+1)+" / "+slides.length;document.getElementById("notes").innerHTML="🎙️ 講師提示："+(S[cur].note||"");history.replaceState(null,"","#"+(cur+1))}
+function go(n){n=Math.max(0,Math.min(slides.length-1,n));stopAu();ytKill();clearTimeout(kTimer);slides[cur].querySelectorAll(".vid.on").forEach(v=>{const a=STARS[S[cur].k];v.innerHTML=`<div class="poster replay"><img src="https://i.ytimg.com/vi/${a.yt}/hqdefault.jpg" alt=""><span>▶ 再聽一次</span></div>`});slides[cur].querySelectorAll(".mus").forEach(m=>{if(m.querySelector("iframe"))m.innerHTML=`<img src="https://i.ytimg.com/vi/${m.dataset.yt}/mqdefault.jpg" alt=""><div class="pl">▶ 播放音樂</div>`});slides[cur].querySelectorAll(".ytf .v").forEach(v=>{if(v.querySelector("iframe"))v.innerHTML=`<img src="https://i.ytimg.com/vi/${v.dataset.yt}/hqdefault.jpg" alt=""><div class="pl">▶</div>`});document.getElementById("pop").classList.remove("on");if(n!==cur)slides[cur].querySelectorAll("iframe[data-src]").forEach(f=>{f.src="about:blank";f.dataset.on="0"});closeToc();slides[cur].classList.remove("on");cur=n;slides[cur].classList.add("on");slides[cur].querySelectorAll("iframe[data-src]").forEach(f=>{if(f.dataset.on!=="1"){f.src=f.dataset.src;f.dataset.on="1"}});if(S[cur].t!=="yt"&&camStream)camStop();document.getElementById("pg").textContent=(cur+1)+" / "+slides.length;document.getElementById("notes").innerHTML="🎙️ 講師提示："+(S[cur].note||"");history.replaceState(null,"","#"+(cur+1))}
 document.getElementById("prev").onclick=()=>go(cur-1);document.getElementById("next").onclick=()=>go(cur+1);
 document.getElementById("nt").onclick=()=>document.getElementById("notes").classList.toggle("on");
 document.getElementById("fs").onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
@@ -388,7 +419,7 @@ document.addEventListener("keydown",e=>{if(e.metaKey||e.ctrlKey||e.altKey)return
  else if(k==="m"||k==="M")document.getElementById("tocb").click();
  else if(k==="Escape"){closeToc();document.getElementById("notes").classList.remove("on")}
  else if(k==="1"||k==="2"||k==="3"){const o=[...slides[cur].querySelectorAll(".opt")].filter(x=>x.offsetParent)[+k-1];if(o)o.click()}
- else if(k==="p"||k==="P"){const b=slides[cur].querySelector(".pbtn,.kgo,.mus .pl");if(b)b.click()}});
+ else if(k==="p"||k==="P"){const b=slides[cur].querySelector(".pbtn,.sybtn,.kgo,.mus .pl");if(b)b.click()}});
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(b)b.blur()},true);
 // 目錄
 const TOC=[["封面",x=>x.t==="cover"],["講師介紹",x=>x.t==="speaker"],["💃 開場律動",x=>x.t==="warmsec"],["🕵️ 任務說明",x=>x.t==="missions"],["🌟 破冰猜歌星",x=>x.t==="icesec"],["🎵 任務一 猜歌名",x=>x.t==="sec"&&x.m===0],["🔍 任務二 錯字偵查",x=>x.t==="sec"&&x.m===1],["🎶 台灣金曲猜歌",x=>x.t==="web"&&!x.url],["🎶 看歌詞猜老歌",x=>x.t==="web"&&x.url],["🧩 任務三 三選一",x=>x.t==="sec"&&x.m===2],["🎤 任務四 接唱",x=>x.t==="sec"&&x.m===3],["🏆 結案報告",x=>x.t==="recap"],["🙏 謝謝・粉專",x=>x.t==="end"]];
