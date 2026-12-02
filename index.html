@@ -147,6 +147,20 @@ h1 em{font-style:normal;color:var(--red)}
 .ytf .mv{display:flex;flex-direction:column;gap:14px}
 .ytf .mv div{background:#fff;border-radius:20px;padding:12px 20px;font-size:31px;line-height:1.35;box-shadow:0 4px 12px rgba(0,0,0,.06)}
 .ytf .mv div b{color:var(--red)}
+.camf{flex:1;min-height:0;display:grid;grid-template-columns:270px 1fr 270px;grid-template-rows:minmax(0,1fr);gap:22px}
+.camf .mv{display:flex;flex-direction:column;gap:14px;justify-content:center}
+.camf .mv div{background:#fff;border-radius:20px;padding:14px 16px;font-size:30px;line-height:1.35;box-shadow:0 4px 12px rgba(0,0,0,.06);text-align:center}
+.camf .mv div b{color:var(--red)}
+.camf .cam{position:relative;background:#1F2A44;border-radius:28px;overflow:hidden;border:6px solid var(--gold)}
+.camf .cam video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:block}
+.camf .cam .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;color:#fff;font-size:40px;text-align:center}
+.camf .cam .ph .btn{font-size:40px;padding:18px 44px;background:var(--gold);color:#1F2A44}
+.camf .mus{position:absolute;right:14px;bottom:14px;width:320px;height:180px;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.camf .mus img{width:100%;height:100%;object-fit:cover;opacity:.8}
+.camf .mus .pl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:30px;color:#fff;font-weight:800;background:rgba(0,0,0,.35);cursor:pointer}
+.camf .mus iframe{width:100%;height:100%;border:0}
+.camf .ctl{position:absolute;left:14px;top:14px;display:flex;gap:10px}
+.camf .ctl .btn{font-size:24px;padding:8px 18px;background:rgba(255,255,255,.9);color:#1F2A44}
 /* nav */
 #nav{position:absolute;left:0;right:0;bottom:0;height:78px;background:rgba(31,42,68,.96);display:flex;align-items:center;gap:14px;padding:0 24px;color:#fff;z-index:10}
 #nav button{font:inherit;font-size:28px;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:14px;padding:8px 22px;cursor:pointer;font-weight:700}
@@ -258,7 +272,7 @@ S.forEach((s,i)=>{
  else if(s.t==="star"){const a=STARS[s.k];h=`<div class="qtop"><span class="tag">🌟 破冰・老歌星 ${s.k+1} / 10</span></div><div class="stg"><div class="pic"><img src="${a.img}" alt="老歌星照片"><div class="nmtag">${a.n}</div></div><div class="rt"><div class="who">這位歌星是誰？</div><div class="hints" style="display:none">${a.h.map(x=>`<div>💡 ${x}</div>`).join("")}</div><div class="rowb r1"><button class="btn l hintb">💡 給提示</button><button class="btn nameb">揭曉名字</button></div><div class="opts" style="display:none">${a.opts.map((o,k)=>`<div class="opt sopt" data-k="${k}"><span class="n">${k+1}</span>${o}</div>`).join("")}</div><div class="vid"></div><div class="rowb r2" style="display:none"><button class="btn replay">▶ 再聽一次</button><button class="btn l" onclick="window.open('https://www.youtube.com/watch?v=${a.yt}&t=${a.st}s','_blank')">在 YouTube 開啟 ↗</button></div></div></div>`}
  else if(s.t==="web"){const U=s.url||GAME,T=s.title||"台灣金曲猜歌",Q=s.qr||"qr-pop-song-guess.svg",L=s.lead||"選一組年代，<b>聽前奏猜歌名</b>，知道就舉手唱出來！<br>15 組・300 首<br>台語・國語・鄧麗君・鳳飛飛";h=`<span class="tag">🎶 主活動・${T}</span><div class="webf"><iframe data-src="${U}" title="${T}" allow="autoplay; fullscreen"></iframe><div class="side"><div class="lead" style="font-size:34px;margin:0">${L}</div><button class="btn" style="font-size:34px;padding:16px;background:var(--red);color:#fff" onclick="window.open('${U}','_blank')">開新視窗玩 ↗</button><a class="qrbox" href="${U}" target="_blank" rel="noopener"><img src="${Q}" alt="QR code"><b>掃我回家玩</b></a></div></div>`}
  else if(s.t==="warmsec"){d.classList.add("sec");d.style.setProperty("--c","#B5413B");h=`<div class="ic">💃</div><div class="no">開場律動</div><div class="nm">先動一動，打起精神！</div><div class="how">三首歌，坐著跟著拍手、踏步、比手語</div><div class="br">🎵 哈囉　🎵 等一下　🎵 我們都是一家人</div>`}
- else if(s.t==="yt"){h=`<span class="tag">💃 開場律動・${s.singer}〈${s.song}〉</span><div class="ytf"><div class="v" data-yt="${s.yt}"><img src="https://i.ytimg.com/vi/${s.yt}/hqdefault.jpg" alt=""><div class="pl">▶</div></div><div class="mv">${s.mv.map(x=>`<div>${x}</div>`).join("")}<button class="btn" style="font-size:30px;padding:14px;background:#fff;color:var(--navy);border:3px solid var(--navy)" onclick="window.open('https://www.youtube.com/watch?v=${s.yt}','_blank')">在 YouTube 開啟 ↗</button></div></div>`}
+ else if(s.t==="yt"){const mv=s.mv.map(x=>`<div>${x}</div>`);h=`<span class="tag">💃 開場律動・${s.singer}〈${s.song}〉　看著老師一起動！</span><div class="camf"><div class="mv">${mv.slice(0,2).join("")}</div><div class="cam"><video autoplay playsinline muted></video><div class="ph"><div>📷 打開鏡頭，大家看著老師一起動</div><button class="btn camon">開啟視訊鏡頭</button></div><div class="ctl"><button class="btn camfs">⛶ 放大</button><button class="btn camoff">關鏡頭</button></div><div class="mus" data-yt="${s.yt}"><img src="https://i.ytimg.com/vi/${s.yt}/mqdefault.jpg" alt=""><div class="pl">▶ 播放音樂</div></div></div><div class="mv">${mv.slice(2).join("")}<button class="btn" style="font-size:26px;padding:12px;background:#fff;color:var(--navy);border:3px solid var(--navy)" onclick="window.open('https://www.youtube.com/watch?v=${s.yt}','_blank')">在 YouTube 開啟 ↗</button></div></div>`}
  else if(s.t==="missions"){h=`<span class="tag">🕵️ 偵探社今天的任務</span><h1>唱老歌，其實大腦<em>四個地方</em>都在忙</h1><div class="g4">${M.map(m=>`<div class="mc" style="--c:${m.c}"><div class="no">${m.no}</div><div class="ic">${m.ic}</div><div class="nm">${m.nm}</div><div class="how">${m.how}</div><div class="br">🧠 ${m.br}</div></div>`).join("")}</div>`}
  else if(s.t==="rules"){h=`<span class="tag">📋 偵探守則</span><h1>四個手勢，大家一起來</h1><div class="g2x2">${[["🙋","知道就舉手","聽到熟悉的歌，直接唱出來！"],["☝️","比手指 1・2・3","選答案，用手指頭告訴我"],["🔍","喊「有鬼！」","看到歌詞怪怪的，馬上喊出來"],["😄","答錯笑一笑","猜錯也沒關係，有動腦就贏"]].map(r=>`<div class="rule"><div class="ic">${r[0]}</div><div><b>${r[1]}</b><span>${r[2]}</span></div></div>`).join("")}</div>`}
  else if(s.t==="sec"){const m=M[s.m];d.classList.add("sec");d.style.setProperty("--c",m.c);h=`<div class="ic">${m.ic}</div><div class="no">${m.no}</div><div class="nm">${m.nm}</div><div class="how">${m.how}</div><div class="br">🧠 ${m.br}</div>`}
@@ -278,6 +292,10 @@ au.onended=stopAu;
 document.addEventListener("click",e=>{
  const pb=e.target.closest(".pbtn");
  if(pb){const i=+pb.dataset.i,s=S[i];if(playingI===i){stopAu();return}stopAu();const u=PV[s.id];if(!u){pop("🎧","找不到試聽音樂","請按「在 YouTube 找這首」，或由講師清唱");return}au.src=u;au.play().catch(()=>pop("🎧","無法播放","請檢查網路，或改用 YouTube"));playingI=i;pb.classList.add("on");pb.textContent="⏸ 暫停";tick();return}
+ const cb=e.target.closest(".camon,.camoff,.camfs");
+ if(cb){const sl=cb.closest(".slide");if(cb.classList.contains("camon"))camStart(sl);else if(cb.classList.contains("camoff"))camStop();else{const c=sl.querySelector(".cam");document.fullscreenElement?document.exitFullscreen():c.requestFullscreen()}return}
+ const mu=e.target.closest(".mus");
+ if(mu&&!mu.querySelector("iframe")){mu.innerHTML=`<iframe src="https://www.youtube.com/embed/${mu.dataset.yt}?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;return}
  const yv=e.target.closest(".ytf .v");
  if(yv&&!yv.querySelector("iframe")){yv.innerHTML=`<iframe src="https://www.youtube.com/embed/${yv.dataset.yt}?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;return}
  const el2=e.target.closest(".elim");
@@ -320,12 +338,16 @@ function karaoke(sl){const s=S[+sl.dataset.i];clearTimeout(kTimer);stopAu();
   if(x.classList.contains("blank")){if(!sl.dataset.done){au.pause();x.classList.add("sing");sl._resume=()=>{sl._resume=null;j++;if(u)au.play().catch(()=>{});kTimer=setTimeout(step,ms())};return}j++;step();return}
   x.classList.add("on");j++;kTimer=setTimeout(step,ms())};
  setTimeout(step,1200)}
+let camStream=null;
+async function camStart(sl){try{if(!camStream)camStream=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:1280},height:{ideal:720}},audio:false});attachCam()}catch(err){pop("📷","鏡頭打不開","請在瀏覽器網址列左邊允許使用相機，再按一次")}}
+function attachCam(){document.querySelectorAll(".camf").forEach(c=>{const v=c.querySelector("video");const on=!!camStream;if(on&&v.srcObject!==camStream){v.srcObject=camStream;v.play().catch(()=>{})}c.querySelector(".ph").style.display=on?"none":"flex"})}
+function camStop(){if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null}document.querySelectorAll(".camf video").forEach(v=>v.srcObject=null);attachCam()}
 function pop(e,h,d){const p=document.getElementById("pop");p.querySelector(".e").textContent=e;p.querySelector(".h").textContent=h;p.querySelector(".d").textContent=d;p.classList.add("on")}
 let stars=0;function star(){stars++;document.getElementById("st").textContent=stars;document.querySelectorAll(".stc").forEach(x=>x.textContent=stars)}
 document.getElementById("plus").onclick=star;
 // nav
 let cur=0;const slides=[...document.querySelectorAll(".slide")];
-function go(n){n=Math.max(0,Math.min(slides.length-1,n));stopAu();clearTimeout(kTimer);slides[cur].querySelectorAll(".vid").forEach(v=>{v.innerHTML="";v.classList.remove("on")});slides[cur].querySelectorAll(".ytf .v").forEach(v=>{if(v.querySelector("iframe"))v.innerHTML=`<img src="https://i.ytimg.com/vi/${v.dataset.yt}/hqdefault.jpg" alt=""><div class="pl">▶</div>`});document.getElementById("pop").classList.remove("on");slides[cur].classList.remove("on");cur=n;slides[cur].classList.add("on");slides[cur].querySelectorAll("iframe[data-src]").forEach(f=>{if(!f.src)f.src=f.dataset.src});document.getElementById("pg").textContent=(cur+1)+" / "+slides.length;document.getElementById("notes").innerHTML="🎙️ 講師提示："+(S[cur].note||"");history.replaceState(null,"","#"+(cur+1))}
+function go(n){n=Math.max(0,Math.min(slides.length-1,n));stopAu();clearTimeout(kTimer);slides[cur].querySelectorAll(".vid").forEach(v=>{v.innerHTML="";v.classList.remove("on")});slides[cur].querySelectorAll(".mus").forEach(m=>{if(m.querySelector("iframe"))m.innerHTML=`<img src="https://i.ytimg.com/vi/${m.dataset.yt}/mqdefault.jpg" alt=""><div class="pl">▶ 播放音樂</div>`});slides[cur].querySelectorAll(".ytf .v").forEach(v=>{if(v.querySelector("iframe"))v.innerHTML=`<img src="https://i.ytimg.com/vi/${v.dataset.yt}/hqdefault.jpg" alt=""><div class="pl">▶</div>`});document.getElementById("pop").classList.remove("on");slides[cur].classList.remove("on");cur=n;slides[cur].classList.add("on");slides[cur].querySelectorAll("iframe[data-src]").forEach(f=>{if(!f.src)f.src=f.dataset.src});if(S[cur].t!=="yt"&&camStream)camStop();document.getElementById("pg").textContent=(cur+1)+" / "+slides.length;document.getElementById("notes").innerHTML="🎙️ 講師提示："+(S[cur].note||"");history.replaceState(null,"","#"+(cur+1))}
 document.getElementById("prev").onclick=()=>go(cur-1);document.getElementById("next").onclick=()=>go(cur+1);
 document.getElementById("nt").onclick=()=>document.getElementById("notes").classList.toggle("on");
 document.getElementById("fs").onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
