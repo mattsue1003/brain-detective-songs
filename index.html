@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>懷舊百萬大歌星 2.0：大腦偵探社｜鍾孟修 職能治療師</title>
+<style>
+:root{--bg:#FBF5E9;--ink:#1F2A44;--navy:#24365E;--gold:#E2A72E;--gold2:#F6D58A;--red:#B5413B;--teal:#2E7D8C;--card:#fff;--mute:#6B6455}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#13182a;overflow:hidden;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;color:var(--ink)}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{width:1600px;height:900px;position:relative;transform-origin:center center;flex:none}
+.slide{position:absolute;inset:0;background:var(--bg);display:none;flex-direction:column;padding:46px 64px 96px;overflow:hidden;
+ background-image:radial-gradient(circle at 100% 0,rgba(226,167,46,.16) 0 260px,transparent 261px),radial-gradient(circle at 0 100%,rgba(36,54,94,.08) 0 220px,transparent 221px)}
+.slide.on{display:flex;animation:fi .45s ease}
+@keyframes fi{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.tag{display:inline-flex;align-self:flex-start;align-items:center;gap:10px;background:var(--navy);color:#fff;font-size:30px;font-weight:700;padding:8px 26px;border-radius:999px;margin-bottom:14px}
+h1{font-size:72px;line-height:1.15;font-weight:900;color:var(--navy);margin-bottom:12px}
+h1 em{font-style:normal;color:var(--red)}
+.lead{font-size:38px;line-height:1.45;color:var(--ink);margin-bottom:18px}
+.lead b{color:var(--red)}
+.grow{flex:1;min-height:0;display:flex;flex-direction:column}
+.btn{font:inherit;cursor:pointer;border:0;border-radius:22px;font-weight:800}
+/* cover */
+.cover{background:linear-gradient(135deg,#1F2A44 0%,#2C4374 60%,#3A2F5C 100%);color:#fff;justify-content:center;align-items:center;text-align:center;padding:40px 60px 96px}
+.cover .kicker{font-size:40px;color:var(--gold2);letter-spacing:6px;font-weight:700}
+.cover .t1{font-size:96px;font-weight:900;line-height:1.1;margin:14px 0 4px}
+.cover .t2{font-size:150px;font-weight:900;line-height:1.05;color:var(--gold);text-shadow:0 6px 0 rgba(0,0,0,.25)}
+.cover .mag{font-size:120px;position:absolute;right:90px;top:70px;transform:rotate(-12deg)}
+.cover .note2{position:absolute;left:90px;top:90px;font-size:110px;transform:rotate(10deg)}
+.cover .sub{font-size:40px;margin-top:26px;color:#E9E4F5}
+.cover .who{margin-top:30px;font-size:38px;background:rgba(255,255,255,.12);padding:12px 40px;border-radius:999px}
+/* speaker */
+.spk{display:grid;grid-template-columns:420px 1fr 400px;grid-template-rows:minmax(0,1fr);gap:44px;flex:1;min-height:0;align-items:stretch}
+.spk .ph{border-radius:30px;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.18);background:#ddd}
+.spk .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.spk .sinfo{display:flex;flex-direction:column;justify-content:center}
+.spk .nm{font-size:92px;font-weight:900;color:var(--navy);line-height:1}
+.spk .nm small{font-size:46px;color:var(--red);margin-left:18px}
+.spk ul{list-style:none;margin:20px 0}.spk .qrbox img{width:250px;height:250px}
+.spk li{font-size:33px;line-height:1.55;padding-left:36px;position:relative}
+.spk li:before{content:"◆";position:absolute;left:0;color:var(--gold);font-size:26px;top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chips span{background:#fff;border:3px solid var(--gold2);border-radius:999px;font-size:28px;padding:4px 20px;font-weight:700;color:var(--navy)}
+.qrbox{background:#fff;border-radius:30px;padding:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 10px 26px rgba(0,0,0,.12);border:5px solid var(--gold);text-decoration:none;color:var(--ink)}
+.qrbox img{width:280px;height:280px}
+.qrbox b{font-size:34px;color:var(--navy);margin-top:10px;line-height:1.25}
+.qrbox p{font-size:26px;color:var(--mute);margin-top:8px;line-height:1.35}
+.qrbox .go{margin-top:14px;background:var(--red);color:#fff;font-size:30px;padding:10px 30px;border-radius:999px;font-weight:800}
+/* missions grid */
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;flex:1;min-height:0}
+.mc{background:#fff;border-radius:30px;padding:30px 26px;display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:space-between;box-shadow:0 8px 20px rgba(0,0,0,.08);border-top:16px solid var(--c)}
+.mc .ic{font-size:110px;line-height:1}
+.mc .no{font-size:30px;font-weight:800;color:var(--c)}
+.mc .nm{font-size:50px;font-weight:900;color:var(--navy);line-height:1.2}
+.mc .how{font-size:31px;line-height:1.4}
+.mc .br{font-size:28px;background:var(--bg);border-radius:16px;padding:10px 14px;font-weight:700;color:var(--c);width:100%}
+.g2x2{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:26px;flex:1;min-height:0}
+.rule{background:#fff;border-radius:28px;display:flex;align-items:center;gap:30px;padding:20px 40px;box-shadow:0 8px 20px rgba(0,0,0,.08)}
+.rule .ic{font-size:120px}
+.rule b{display:block;font-size:52px;color:var(--navy);line-height:1.2}
+.rule span{font-size:32px;color:var(--mute);line-height:1.4}
+/* section */
+.sec{background:var(--c);color:#fff;justify-content:center;align-items:center;text-align:center}
+.sec .ic{font-size:190px;line-height:1}
+.sec .no{font-size:50px;font-weight:800;letter-spacing:8px;opacity:.9;margin-top:10px}
+.sec .nm{font-size:120px;font-weight:900;line-height:1.15}
+.sec .how{font-size:44px;margin-top:22px;line-height:1.45;max-width:1300px}
+.sec .br{display:inline-block;margin-top:28px;font-size:36px;background:rgba(255,255,255,.2);padding:10px 34px;border-radius:999px}
+/* question */
+.qtop{display:flex;align-items:center;gap:24px;margin-bottom:18px}
+.qtop .tag{margin:0}
+.qtop h1{margin:0;font-size:58px}
+.play{display:flex;align-items:center;gap:18px;margin-bottom:20px}
+.play .btn{background:var(--navy);color:#fff;font-size:38px;padding:16px 40px;display:flex;align-items:center;gap:12px}
+.play .btn.on{background:var(--red)}
+.play .yt{background:#fff;color:var(--navy);border:3px solid var(--navy);font-size:30px;padding:12px 28px}
+.play .tip{font-size:26px;color:var(--mute)}
+.bar{flex:1;height:16px;background:#e8dfcc;border-radius:99px;overflow:hidden;max-width:420px}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;flex:1;min-height:0}
+.opt{background:#fff;border:6px solid #e5dccb;border-radius:32px;font-size:66px;font-weight:900;color:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;cursor:pointer;transition:.2s;padding:10px;text-align:center;line-height:1.2}
+.opt .n{font-size:44px;width:76px;height:76px;border-radius:50%;background:var(--gold);color:#fff;display:flex;align-items:center;justify-content:center}
+.opt:hover{transform:translateY(-4px);border-color:var(--gold)}
+.opt.ok{background:#E6F4EA;border-color:#2E8B57}
+.opt.ok .n{background:#2E8B57}
+.opt.no{opacity:.4}
+.opt.pick.no{opacity:1;border-color:var(--red);background:#FBE9E7}
+.lyric{background:#fff;border-radius:34px;padding:34px 40px;flex:1;min-height:0;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:16px 12px;box-shadow:0 8px 20px rgba(0,0,0,.08)}
+.lyric .ln{width:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.ch{font-size:86px;font-weight:900;color:var(--navy);padding:4px 16px;border-radius:20px;border:5px dashed transparent;cursor:pointer;line-height:1.25;position:relative}
+.ch:hover{border-color:var(--gold2)}
+.ch.bad{background:#FBE9E7;border:5px solid var(--red);color:var(--red);text-decoration:line-through}
+.ch.miss{border:5px dashed var(--mute);opacity:.55}
+.ch .fix{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);font-size:44px;background:#2E8B57;color:#fff;padding:2px 18px;border-radius:14px;white-space:nowrap;text-decoration:none}
+.blank{display:inline-block;min-width:200px;border-bottom:8px solid var(--red);text-align:center;color:var(--red)}
+.fillline{font-size:92px;font-weight:900;color:var(--navy);line-height:1.35;text-align:center}
+.reveal{display:flex;gap:24px;justify-content:center;margin-top:20px}
+.reveal .btn{font-size:40px;padding:18px 50px;background:var(--red);color:#fff}
+.reveal .btn.sec2{background:#fff;color:var(--navy);border:4px solid var(--navy)}
+.info{margin-top:16px;background:var(--navy);color:#fff;border-radius:24px;padding:16px 30px;font-size:33px;line-height:1.45;display:none}
+.info.on{display:block;animation:fi .4s}
+.info b{color:var(--gold2)}
+.bottomrow{display:flex;gap:28px;align-items:stretch}
+/* end */
+.end{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:minmax(0,1fr);gap:34px;flex:1;min-height:0}
+.end .qrbox img{width:260px;height:260px}.recap div{font-size:32px}
+.recap{background:#fff;border-radius:30px;padding:28px 34px;display:flex;flex-direction:column;justify-content:space-around;box-shadow:0 8px 20px rgba(0,0,0,.08)}
+.recap div{font-size:36px;line-height:1.35}
+.recap div b{color:var(--red)}
+.big-star{font-size:56px;font-weight:900;color:var(--navy);text-align:center}
+
+/* star icebreaker */
+.stg{display:grid;grid-template-columns:520px 1fr;gap:40px;flex:1;min-height:0}
+.stg .pic{border-radius:34px;overflow:hidden;background:#222;box-shadow:0 14px 30px rgba(0,0,0,.2);position:relative}
+.stg .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
+.stg .pic .nmtag{position:absolute;left:0;right:0;bottom:0;background:rgba(31,42,68,.92);color:#fff;font-size:72px;font-weight:900;text-align:center;padding:12px;display:none}
+.stg .pic .nmtag.on{display:block;animation:fi .4s}
+.stg .rt{display:flex;flex-direction:column;min-height:0}
+.stg .who{font-size:64px;font-weight:900;color:var(--navy);margin-bottom:18px;line-height:1.2}
+.stg .hints{display:flex;flex-direction:column;gap:14px;margin-bottom:18px}
+.stg .hints div{font-size:34px;background:#fff;border-radius:20px;padding:12px 22px;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.06)}
+.stg .opts{grid-template-columns:1fr;gap:16px;flex:1}.stg .vid.on~.r2{} .stg.done .opts{flex:none}
+.stg .opt{font-size:52px;flex-direction:row;justify-content:flex-start;padding:10px 26px}
+.stg .opt .n{width:66px;height:66px;font-size:38px;flex:none}
+.stg .vid{flex:1;min-height:0;border-radius:24px;overflow:hidden;background:#000;display:none}
+.stg .vid.on{display:block}
+.stg .vid iframe{width:100%;height:100%;border:0}
+.stg .rowb{display:flex;gap:16px;margin-top:14px}
+.stg .rowb .btn{font-size:32px;padding:12px 28px;background:var(--navy);color:#fff}
+.stg .rowb .btn.l{background:#fff;color:var(--navy);border:3px solid var(--navy)}
+.webf{flex:1;min-height:0;display:grid;grid-template-columns:1fr 330px;grid-template-rows:minmax(0,1fr);gap:28px}
+.webf iframe{width:100%;height:100%;border:6px solid var(--navy);border-radius:26px;background:#fff}
+.webf .side{display:flex;flex-direction:column;gap:18px}
+.webf .qrbox img{width:190px;height:190px}.webf .qrbox{padding:14px}.webf .side{min-height:0}
+.kc{transition:color .15s,transform .15s;display:inline-block}
+.kc.on{color:var(--red);transform:translateY(-10px) scale(1.12)}
+.kc.done{color:#C98A1A}
+.blank.sing{animation:pulse .6s infinite alternate;background:#FFF3D6}
+@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.08)}}
+.spd.sel{background:var(--gold)!important;color:#fff!important;border-color:var(--gold)!important}
+.ytf{flex:1;min-height:0;display:grid;grid-template-columns:1fr 380px;grid-template-rows:minmax(0,1fr);gap:28px}
+.ytf .v{background:#000;border-radius:26px;overflow:hidden;position:relative;cursor:pointer}
+.ytf .v img{width:100%;height:100%;object-fit:cover;opacity:.85}
+.ytf .v .pl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:150px;color:#fff;text-shadow:0 6px 20px rgba(0,0,0,.5)}
+.ytf .v iframe{width:100%;height:100%;border:0}
+.ytf .mv{display:flex;flex-direction:column;gap:14px}
+.ytf .mv div{background:#fff;border-radius:20px;padding:12px 20px;font-size:31px;line-height:1.35;box-shadow:0 4px 12px rgba(0,0,0,.06)}
+.ytf .mv div b{color:var(--red)}
+/* nav */
+#nav{position:absolute;left:0;right:0;bottom:0;height:78px;background:rgba(31,42,68,.96);display:flex;align-items:center;gap:14px;padding:0 24px;color:#fff;z-index:10}
+#nav button{font:inherit;font-size:28px;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:14px;padding:8px 22px;cursor:pointer;font-weight:700}
+#nav .pg{font-size:28px;min-width:110px;text-align:center}
+#nav .sp{flex:1}
+#nav .stars{font-size:32px;font-weight:900;color:var(--gold2)}
+#notes{position:absolute;left:24px;right:24px;bottom:90px;background:#fffbe9;border:4px solid var(--gold);border-radius:22px;padding:20px 28px;font-size:28px;line-height:1.55;display:none;z-index:11;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+#notes.on{display:block}
+#notes b{color:var(--red)}
+#pop{position:absolute;inset:0;display:none;align-items:center;justify-content:center;z-index:20;background:rgba(10,15,30,.45)}
+#pop.on{display:flex}
+#pop .box{background:#fff;border-radius:40px;padding:40px 70px;text-align:center;border:8px solid var(--gold);animation:pp .4s cubic-bezier(.3,1.6,.5,1);max-width:1200px}
+@keyframes pp{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+#pop .e{font-size:120px;line-height:1}
+#pop .h{font-size:80px;font-weight:900;color:var(--navy);margin-top:6px}
+#pop .d{font-size:40px;margin-top:10px;line-height:1.4}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+<div id="slides"></div>
+<div id="notes"></div>
+<div id="pop"><div class="box"><div class="e"></div><div class="h"></div><div class="d"></div></div></div>
+<div id="nav">
+ <button id="prev">◀ 上一頁</button><span class="pg" id="pg"></span><button id="next">下一頁 ▶</button>
+ <span class="sp"></span>
+ <span class="stars">⭐ <span id="st">0</span></span>
+ <button id="plus">＋1 ⭐</button>
+ <button id="nt">講師提示 (N)</button><button id="fs">全螢幕 (F)</button>
+</div>
+</div></div>
+<script>
+const PV={"1516634313": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/76/12/f2/7612f23e-5d41-aac5-b167-67dcb51ed501/mzaf_4519773399115499549.plus.aac.p.m4a", "1442421261": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/77/92/16/77921692-3ec1-df9c-46cd-235ac65d08f1/mzaf_7166476497623235697.plus.aac.p.m4a", "1443339162": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/30/fa/ab/30faabe3-1c01-2547-91d8-b3d627cde174/mzaf_6591231367472883245.plus.aac.p.m4a", "1842324369": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/99/01/8c/99018c2b-6707-dc4b-19e9-fc194ea14f38/mzaf_5826908954106735082.plus.aac.p.m4a", "6781352225": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7d/37/b7/7d37b731-1a96-ed59-975b-d4898e5d81c0/mzaf_14219324486667349023.plus.aac.p.m4a", "1443280320": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d0/17/d6/d017d671-4714-33f2-b677-1550a0c3abbd/mzaf_2365300924396614655.plus.aac.p.m4a", "1694467560": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/40/57/eb/4057ebf3-ea7b-9577-bafb-72ac12dd2b43/mzaf_16260632462680310725.plus.aac.p.m4a", "1694495960": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/93/bc/70/93bc7054-6fa9-ed46-935c-4c1df24f9f13/mzaf_6479913180134285550.plus.aac.p.m4a", "1469170568": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/51/b8/0a/51b80a5f-a759-e789-9377-54557f6a8e6b/mzaf_5344773795373134777.plus.aac.p.m4a", "1694476858": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/95/62/fc/9562fc5c-9f36-da65-f398-c95f0b8d5ded/mzaf_5338681085755854084.plus.aac.p.m4a", "1474357224": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3b/6a/27/3b6a27d0-440d-c278-b853-d59444aa6923/mzaf_18222853228657222237.plus.aac.p.m4a", "1442291524": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6f/e4/4d/6fe44d05-eaaa-e89a-cc35-e658e6b5b0eb/mzaf_9796801578771891139.plus.aac.p.m4a", "379805011": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/bc/f2/e4/bcf2e429-a296-ce65-8ab4-233e1a26a8d8/mzaf_10937197363056890033.plus.aac.p.m4a", "1444043114": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a1/c3/55/a1c3553c-f22e-f98c-c5ab-8d9d27e758d3/mzaf_6714442049595959698.plus.aac.p.m4a", "1442651201": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4d/5f/9c/4d5f9cbb-ebb3-487a-c8b5-7c049a472f4c/mzaf_8364121827263888756.plus.aac.p.m4a", "718073097": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7f/70/10/7f7010ab-56e9-1ca6-a0b4-4fc3322321fb/mzaf_7266649220300386905.plus.aac.p.m4a"};
+const FB="https://www.facebook.com/profile.php?id=100063748491881";
+const GAME="https://mattsue1003.github.io/pop-song-guess/";
+const C1="#C0392B",C2="#2E6FA8",C3="#7A4BA8",C4="#C8811E";
+const M=[
+ {ic:"🎵",no:"任務一",nm:"聽歌猜歌名",how:"聽前奏，三首歌名選一首",br:"喚起長期記憶",c:C1},
+ {ic:"🔍",no:"任務二",nm:"歌詞錯字偵查",how:"邊聽原曲邊看螢幕，抓出藏起來的錯字",br:"訓練選擇性注意力",c:C2},
+ {ic:"🧩",no:"任務三",nm:"歌詞三選一",how:"歌詞少一段，從三個答案推理排除",br:"鍛鍊邏輯與工作記憶",c:C3},
+ {ic:"🎤",no:"任務四",nm:"關鍵字接唱",how:"音樂停下來，大家一起把關鍵字唱出來",br:"刺激語言提取",c:C4}];
+const STARS=[
+ {n:"鄧麗君",img:"img/鄧麗君.jpg",h:["「小鄧」，歌聲甜美唱遍華人世界","常到金門勞軍，被稱「軍中情人」"],song:"甜蜜蜜",opts:["一剪梅","甜蜜蜜","橄欖樹"],yt:"Uc7MYu0BRdg",st:12},
+ {n:"江蕙",img:"img/江蕙.jpg",h:["人稱「二姐」，台語歌后","從那卡西唱起，2015 年封麥"],song:"家後",opts:["家後","金包銀","舞女"],yt:"Z5L4dsgY3tU",st:60},
+ {n:"費玉清",img:"img/費玉清.jpg",h:["人稱「小哥」，招牌側身唱法","主持節目講笑話一絕"],song:"一剪梅",opts:["童年","追夢人","一剪梅"],yt:"AjitR7RZEQU",st:75},
+ {n:"文夏",img:"img/文夏.jpg",h:["「寶島歌王」，灌錄超過一千首台語歌","戴帽子、帶著「文夏四姊妹」登台"],song:"媽媽請你也保重",opts:["媽媽請你也保重","港都夜雨","舊情綿綿"],yt:"LTbp-vrqSsI",st:20},
+ {n:"鳳飛飛",img:"img/鳳飛飛.jpg",h:["「帽子歌后」，主持《一道彩虹》","國語、台語都唱，人稱「鳳姐」"],song:"追夢人",opts:["夢醒時分","追夢人","酒干倘賣無"],yt:"JvQkhr3CWsI",st:40},
+ {n:"余天",img:"img/余天.jpg",h:["歌廳秀紅星，歌壇長青樹","後來當過立法委員"],song:"榕樹下",opts:["心事誰人知","一支小雨傘","榕樹下"],yt:"k0ZdQXyPBzA",st:30},
+ {n:"高凌風",img:"img/高凌風.jpg",h:["「青蛙王子」，舞台動作誇張","造型鮮豔，秀場綜藝樣樣通"],song:"姑娘的酒窩",opts:["姑娘的酒窩","鄉間的小路","外婆的澎湖灣"],yt:"dUlXfeVdO5Q",st:20},
+ {n:"齊豫",img:"img/齊豫.jpg",h:["金韻獎民歌出身，嗓音空靈","舞台上常穿長袍、赤腳唱歌"],song:"橄欖樹",opts:["蘭花草","橄欖樹","小城故事"],yt:"LZb8fJZFhlo",st:15},
+ {n:"蔡琴",img:"img/蔡琴.jpg",h:["低沉磁性的嗓音","音響迷最愛拿她的歌試音"],song:"恰似你的溫柔",opts:["千言萬語","我只在乎你","恰似你的溫柔"],yt:"c3lZJo5gsF8",st:40},
+ {n:"羅大佑",img:"img/羅大佑.jpg",h:["黑衣、墨鏡、捲髮的形象","本業其實是醫師"],song:"童年",opts:["童年","大約在冬季","我的未來不是夢"],yt:"mRKTOZmX2cE",st:8}];
+const S=[
+{t:"cover",note:"開場先請各據點工作人員確認<b>喇叭有聲音</b>。<b>「大家早！今天我們不是來上課，是來加入『大腦偵探社』！」</b>今天的偵探工具就是大家年輕時候唱過的老歌。用台語輕鬆帶，下一頁做自我介紹。"},
+{t:"speaker",note:"一分鐘就好，不念頭銜：<b>「我是職能治療師孟修，專門陪長輩練身體、練頭腦。」</b>請工作人員幫忙點右邊「前往粉專」或用手機掃 QR code，<b>按讚追蹤，每天都有教案和衛教分享</b>。順便問：「今天有誰是唱歌高手？」先找出幾位歌王歌后。"},
+{t:"warmsec",note:"<b>一開始先動起來！</b>三首歌帶身體律動，把精神叫醒、讓各據點熱起來。請工作人員確認<b>喇叭音量</b>，長輩坐穩、椅子不要有輪子，前面空出一點位置。動作都坐著做，不舒服就停下來休息。"},
+{t:"yt",yt:"CbdgIqxP5QQ",song:"哈囉",singer:"鳳飛飛",mv:["👏 跟著節拍<b>拍手、拍腿</b>","👋 唱到「哈囉」<b>舉手揮一揮</b>","🙆 雙手<b>往上伸、左右擺</b>","😄 對著鏡頭跟大家打招呼"],note:"第一首暖身：鳳飛飛〈哈囉〉。先拍手拍腿抓節奏，聽到「哈囉」就舉手跟螢幕上的大家揮手打招呼。動作小一點、慢一點都可以。"},
+{t:"yt",yt:"Cts5DQQLovM",song:"等一下",singer:"陳小雲",mv:["🦶 坐著<b>原地踏步</b>","💪 雙手<b>前後擺動</b>像在走路","↔️ 身體<b>左右轉一轉</b>","✋ 唱到「等一下」<b>伸手比停</b>"],note:"第二首：陳小雲〈等一下〉，台語歌節奏輕快。坐著踏步配合擺手，唱到「等一下」大家一起伸手比「停」，很有笑點。提醒轉身時屁股坐穩、不要轉太快。"},
+{t:"yt",yt:"ZeMCEpow2xw",song:"我們都是一家人",singer:"手語版",mv:["🤟 跟著影片<b>比手語</b>","🤝 左右手<b>交叉、打開</b>","❤️ 雙手放胸口，<b>比個愛心</b>","🙌 最後一起<b>舉手歡呼</b>"],note:"第三首：〈我們都是一家人〉手語版，跟著影片比手語，手指和上肢都動到，也把線上各據點變成「一家人」。比完請大家互相鼓掌，接著進入今天的大腦偵探社。"},
+{t:"missions",note:"四個任務各用一句話帶過。重點跟長輩說：<b>老歌不只好聽，唱歌時頭腦同時在記、在聽、在想、在講</b>，所以叫「大腦偵探社」。每答對一題，講師按右下 ＋1⭐，最後看全場拿幾顆星。"},
+{t:"rules",note:"約好四個手勢，等一下比較好帶線上互動：<b>知道就舉手唱出來；選答案比手指 1、2、3；抓到錯字喊「有鬼！」；答錯也沒關係，笑一下。</b>線上課可請各據點工作人員開麥代表回答。"},
+{t:"icesec",note:"破冰：<b>猜 10 位老歌星</b>。每一位先看照片，請大家用台語喊出名字；有人說對就按「揭曉」。接著三首歌選一首是他（她）唱的，<b>選完會直接播一小段</b>，大家可以跟著哼。"},
+{t:"star",k:0,note:"先只給照片，問：<b>「這位是誰？」</b>猜不出來再按「給提示」。揭曉名字後，問：<b>「他（她）唱過哪一首？」</b>比手指 1、2、3，再點答案，影片會從副歌附近播一小段（約 30 秒）。影片如果放不出來，按「在 YouTube 開啟」。"},
+{t:"star",k:1,note:"先只給照片，問：<b>「這位是誰？」</b>猜不出來再按「給提示」。揭曉名字後，問：<b>「他（她）唱過哪一首？」</b>比手指 1、2、3，再點答案，影片會從副歌附近播一小段（約 30 秒）。影片如果放不出來，按「在 YouTube 開啟」。"},
+{t:"star",k:2,note:"先只給照片，問：<b>「這位是誰？」</b>猜不出來再按「給提示」。揭曉名字後，問：<b>「他（她）唱過哪一首？」</b>比手指 1、2、3，再點答案，影片會從副歌附近播一小段（約 30 秒）。影片如果放不出來，按「在 YouTube 開啟」。"},
+{t:"star",k:3,note:"先只給照片，問：<b>「這位是誰？」</b>猜不出來再按「給提示」。揭曉名字後，問：<b>「他（她）唱過哪一首？」</b>比手指 1、2、3，再點答案，影片會從副歌附近播一小段（約 30 秒）。影片如果放不出來，按「在 YouTube 開啟」。"},
+{t:"star",k:4,note:"先只給照片，問：<b>「這位是誰？」</b>猜不出來再按「給提示」。揭曉名字後，問：<b>「他（她）唱過哪一首？」</b>比手指 1、2、3，再點答案，影片會從副歌附近播一小段（約 30 秒）。影片如果放不出來，按「在 YouTube 開啟」。"},
+{t:"star",k:5,note:"先只給照片，問：<b>「這位是誰？」</b>猜不出來再按「給提示」。揭曉名字後，問：<b>「他（她）唱過哪一首？」</b>比手指 1、2、3，再點答案，影片會從副歌附近播一小段（約 30 秒）。影片如果放不出來，按「在 YouTube 開啟」。"},
+{t:"star",k:6,note:"先只給照片，問：<b>「這位是誰？」</b>猜不出來再按「給提示」。揭曉名字後，問：<b>「他（她）唱過哪一首？」</b>比手指 1、2、3，再點答案，影片會從副歌附近播一小段（約 30 秒）。影片如果放不出來，按「在 YouTube 開啟」。"},
+{t:"star",k:7,note:"先只給照片，問：<b>「這位是誰？」</b>猜不出來再按「給提示」。揭曉名字後，問：<b>「他（她）唱過哪一首？」</b>比手指 1、2、3，再點答案，影片會從副歌附近播一小段（約 30 秒）。影片如果放不出來，按「在 YouTube 開啟」。"},
+{t:"star",k:8,note:"先只給照片，問：<b>「這位是誰？」</b>猜不出來再按「給提示」。揭曉名字後，問：<b>「他（她）唱過哪一首？」</b>比手指 1、2、3，再點答案，影片會從副歌附近播一小段（約 30 秒）。影片如果放不出來，按「在 YouTube 開啟」。"},
+{t:"star",k:9,note:"先只給照片，問：<b>「這位是誰？」</b>猜不出來再按「給提示」。揭曉名字後，問：<b>「他（她）唱過哪一首？」</b>比手指 1、2、3，再點答案，影片會從副歌附近播一小段（約 30 秒）。影片如果放不出來，按「在 YouTube 開啟」。"},
+{t:"sec",m:0,note:"任務一：聽歌猜歌名。按 ▶ 播放（約 30 秒試聽片段），<b>聽到一半有人知道就可以舉手</b>。播完請大家比手指 1、2、3，再點答案揭曉。"},
+{t:"guess",id:"1516634313",song:"愛拼才會贏",singer:"葉啟田",y:"1988",opts:["我是男子漢","愛拼才會贏","世界第一等"],q:"「三分天註定，七分靠打拚」，您這輩子最拚的是哪一段日子？",note:"先播前奏不說話，看誰最快舉手。揭曉後全場一起唱一句「愛拼才會贏」。接著問：<b>年輕時最拚的是哪段日子？做什麼工作？</b>"},
+{t:"guess",id:"1442421261",song:"月亮代表我的心",singer:"鄧麗君",y:"1977",opts:["小城故事","何日君再來","月亮代表我的心"],q:"這首歌最常在什麼場合聽到？有沒有人唱給您聽過？",note:"國語歌也很多長輩會唱。揭曉後請大家一起輕聲唱「月亮代表我的心」。可以問：<b>當年談戀愛是怎麼約會的？</b>"},
+{t:"guess",id:"1443339162",song:"望春風",singer:"鄧麗君 演唱（原唱 純純）",y:"1933 創作",opts:["望春風","雨夜花","補破網"],q:"「十七八歲未出嫁」，您十七八歲的時候在做什麼？",note:"這段試聽是鄧麗君的台語版本。望春風是 1933 年李臨秋作詞、鄧雨賢作曲的台語經典。揭曉後問：<b>十七八歲在做什麼？在哪裡做工？</b>"},
+{t:"guess",id:"1842324369",song:"黃昏的故鄉",singer:"文夏",y:"1959",opts:["孤女的願望","媽媽我也真勇健","黃昏的故鄉"],q:"您的故鄉在哪裡？想到故鄉，第一個想到什麼？",note:"這首常讓長輩想家，氣氛會比較感性。揭曉後<b>請 2～3 位長輩說說故鄉在哪、最懷念的味道或景色</b>。"},
+{t:"sec",m:1,note:"任務二：歌詞錯字偵查。螢幕上的歌詞<b>藏了一個錯</b>。先唸一次歌詞，再播音樂，請大家<b>邊聽邊看</b>，發現哪裡怪怪的就喊「有鬼！」，再點那個字揭曉。"},
+{t:"spot",id:"1443280320",song:"甜蜜蜜",singer:"鄧麗君",y:"1979",lines:[["甜蜜蜜，","你笑得","甜蜜蜜"],["好像","花兒","開在","秋風裡"]],bad:[1,3],fix:"春風裡",note:"答案：<b>秋風裡 → 春風裡</b>。如果沒人發現，就請大家一起慢慢唸「好像花兒開在……」，讓長輩自己唱出春風。"},
+{t:"spot",id:"6781352225",song:"心事誰人知",singer:"沈文程",y:"1982",lines:[["男性","不是無","目屎，"],["只是","不敢","哭出來"]],bad:[1,2],fix:"流出來",note:"答案：<b>哭出來 → 流出來</b>。台語原詞「只是不敢流出來」。可以順便問男性長輩：<b>以前男人真的不能哭嗎？</b>"},
+{t:"spot",id:"1694467560",song:"掌聲響起",singer:"鳳飛飛",y:"1986",lines:[["孤獨","坐在","這舞台，"],["聽到","掌聲","響起來"]],bad:[0,1],fix:"站在",note:"答案：<b>坐在 → 站在</b>。這次錯在前面，考大家一開始有沒有專心。揭曉後替今天每位長輩拍拍手：<b>大家都是舞台上的主角！</b>"},
+{t:"spot",id:"1694495960",song:"我是一片雲",singer:"鳳飛飛",y:"1977",lines:[["我是","一片雲，","天空","是我家"],["朝迎","旭日昇，","暮送","月亮下"]],bad:[1,3],fix:"夕陽下",note:"答案：<b>月亮下 → 夕陽下</b>（早上迎日出、傍晚送夕陽）。最後一題可以請大家先自己找，再播音樂驗證。"},
+{t:"web",note:"<b>今天最重要的主活動！</b>畫面中間就是「台灣金曲猜歌」網頁，可以直接在簡報裡玩（若顯示不出來，按右邊「開新視窗玩」）。先問大家年輕時最愛聽誰的歌，依回答選組：<b>台語金曲、鄧麗君特輯、鳳飛飛特輯、國語年代</b>。按 ▶ 播前奏，請長輩舉手、唱出來，各據點工作人員開麥回報。玩到盡興再回簡報。請大家掃 QR code，回家跟孫子一起玩。"},
+{t:"web",url:"https://mattsue1003.github.io/song-lyrics-guess/",qr:"qr-song-lyrics-guess.svg",title:"看歌詞猜老歌",lead:"螢幕出現<b>一句歌詞</b>，猜猜是哪一首歌？<br>猜到就大聲唱下一句！",note:"第二個網頁遊戲：<b>看歌詞猜老歌</b>。講師用台語把歌詞慢慢唸一次，再請大家猜歌名；猜對的人帶頭唱下一句。這一關是在幫下一個任務「歌詞三選一」暖身：先看字、再想旋律。若嵌入畫面出不來，按「開新視窗玩」。"},
+{t:"sec",m:2,note:"任務三：歌詞三選一。歌詞少了一段，三個答案<b>都說得通</b>，要靠記憶和推理。先讓大家比手指 1、2、3，再播音樂對答案。"},
+{t:"pick",id:"1469170568",song:"一支小雨傘",singer:"洪榮宏",y:"1982",pre:"雖然雙人行相偎，遇著",post:"這呢大",opts:["烏雲","風雨","海湧"],ans:1,note:"答案：<b>風雨</b>。「遇著風雨這呢大」。帶的時候可以問：<b>哪個答案一定不對？</b>先排除一個，再從兩個裡面挑，這就是推理。"},
+{t:"pick",id:"1694476858",song:"補破網",singer:"鳳飛飛 演唱",y:"1948 創作",pre:"見著網，目眶",post:"，破甲即大孔",opts:["濕","酸","紅"],ans:2,note:"答案：<b>紅</b>。「見著網，目眶紅」。補破網是戰後的台語經典，可以聊：<b>以前家裡有人討海、補漁網嗎？</b>"},
+{t:"pick",id:"1474357224",song:"外婆的澎湖灣",singer:"潘安邦",y:"1979",pre:"那時外婆拄著",post:"，將我手輕輕挽",opts:["杖","傘","竹"],ans:0,note:"答案：<b>杖</b>（拄著拐杖）。可以問：<b>小時候最常跟誰在一起？外公外婆還是阿公阿嬤？</b>"},
+{t:"pick",id:"1442291524",song:"小城故事",singer:"鄧麗君",y:"1979",pre:"看似一幅",post:"，聽像一首歌",opts:["詩","畫","景"],ans:1,note:"答案：<b>畫</b>。「看似一幅畫，聽像一首歌」。三個答案都很美，正好練習用耳朵記憶來判斷。"},
+{t:"sec",m:3,note:"任務四：關鍵字接唱。先播音樂讓大家跟著哼，<b>講師按暫停，大家一起把空格的字唱出來</b>，再點「揭曉」。線上課請各據點開麥一起唱，最熱鬧的一關。"},
+{t:"sing",id:"379805011",song:"世界第一等",singer:"伍佰",y:"1998",pre:"若欲講博感情，我是",word:"世界第一等",post:"",note:"答案：<b>世界第一等</b>。唱完請大家互相比個讚：<b>「你是世界第一等！」</b>"},
+{t:"sing",id:"1444043114",song:"何日君再來",singer:"鄧麗君",y:"1978",pre:"好花不常開，好景不常",word:"在",post:"",note:"答案：<b>在</b>。這首前奏一出來很多長輩就會跟著唱，讓他們唱完一整句。"},
+{t:"sing",id:"1442651201",song:"酒干倘賣無",singer:"蘇芮",y:"1983",pre:"沒有天哪有地，沒有地哪有",word:"家",post:"",note:"答案：<b>家</b>。可以聊：<b>以前巷子裡收酒矸的人怎麼喊？</b>（「有酒矸通賣無？」）請長輩模仿喊一次，很有氣氛。"},
+{t:"sing",id:"718073097",song:"車站",singer:"張秀卿",y:"1999",pre:"火車已經到",word:"車站",post:"，阮的心頭漸漸重",note:"最後一題。答案：<b>車站</b>。唱完可以問：<b>您記得最難忘的一次送別是在哪個車站？</b>"},
+{t:"recap",note:"回顧四個任務練到的大腦能力，<b>肯定長輩：「大家記得的歌詞比年輕人還多！」</b>回家作業：每天唱一首老歌，唱給家人、孫子聽，或用右邊的猜歌網頁一起玩。"},
+{t:"end",note:"感謝大家！再次邀請<b>按讚追蹤粉專</b>（點左邊或掃 QR code），也請在 WaCare 討論區留言：<b>今天哪一首歌最有感覺？</b>"}
+];
+const yt=s=>"https://www.youtube.com/results?search_query="+encodeURIComponent(s.song+" "+s.singer.split(" ")[0]);
+const el=document.getElementById("slides");
+function playRow(s,i){return `<div class="play"><button class="btn pbtn" data-i="${i}">▶ 播放音樂</button><div class="bar"><i id="bar${i}"></i></div><button class="btn yt" onclick="window.open('${yt(s)}','_blank')">在 YouTube 找這首 ↗</button></div>`}
+function infoBox(s,extra){return `<div class="info" id="inf"><b>🎵 ${s.song}</b>　${s.singer}・${s.y}${extra?'<br>'+extra:''}${s.q?'<br>💬 '+s.q:''}</div>`}
+S.forEach((s,i)=>{
+ const d=document.createElement("section");d.className="slide";let h="";
+ if(s.t==="cover"){d.classList.add("cover");h=`<div class="note2">🎶</div><div class="mag">🔍</div><div class="kicker">WaCare 線上衛教・台語</div><div class="t1">懷舊百萬大歌星 2.0</div><div class="t2">大腦偵探社</div><div class="sub">聽老歌・抓錯字・推理・接唱　四個任務動動腦</div><div class="who">講師｜鍾孟修 職能治療師</div>`}
+ else if(s.t==="speaker"){h=`<span class="tag">👋 講師介紹</span><div class="spk"><div class="ph"><img src="speaker.jpg" alt="鍾孟修 職能治療師"></div><div class="info2" style="display:flex;flex-direction:column;justify-content:center"><div class="spk"></div></div></div>`;
+  h=`<span class="tag">👋 講師介紹</span><div class="spk"><div class="ph"><img src="speaker.jpg" alt="鍾孟修 職能治療師"></div><div class="sinfo"><div class="nm">鍾孟修<small>職能治療師</small></div><ul><li>愛迪樂有限公司　執行長</li><li>愛迪樂居家職能治療所　所長</li><li>台灣生活復能健康促進協會　副理事長</li><li>中華高齡專業照護訓練協會　理事</li></ul><div class="chips">${["復能","健康促進","失智症復健","體智能","懷舊活動","長照"].map(x=>`<span>${x}</span>`).join("")}</div></div><a class="qrbox" href="${FB}" target="_blank" rel="noopener"><img src="qr-fb.svg" alt="粉專 QR code"><b>歡迎加入粉專<br>鍾孟修Matt-職能治療師</b><p>按讚・追蹤，每天都有<br>教案與衛教分享</p><span class="go">點我前往粉專 ↗</span></a></div>`}
+
+ else if(s.t==="icesec"){d.classList.add("sec");d.style.setProperty("--c","#24365E");h=`<div class="ic">🌟</div><div class="no">破冰暖身</div><div class="nm">猜猜 10 位老歌星</div><div class="how">看照片喊名字，再從三首歌裡找出他（她）唱的那一首</div><div class="br">🧠 喚起回憶・暖暖喉嚨</div>`}
+ else if(s.t==="star"){const a=STARS[s.k];h=`<div class="qtop"><span class="tag">🌟 破冰・老歌星 ${s.k+1} / 10</span></div><div class="stg"><div class="pic"><img src="${a.img}" alt="老歌星照片"><div class="nmtag">${a.n}</div></div><div class="rt"><div class="who">這位歌星是誰？</div><div class="hints" style="display:none">${a.h.map(x=>`<div>💡 ${x}</div>`).join("")}</div><div class="rowb r1"><button class="btn l hintb">💡 給提示</button><button class="btn nameb">揭曉名字</button></div><div class="opts" style="display:none">${a.opts.map((o,k)=>`<div class="opt sopt" data-k="${k}"><span class="n">${k+1}</span>${o}</div>`).join("")}</div><div class="vid"></div><div class="rowb r2" style="display:none"><button class="btn replay">▶ 再聽一次</button><button class="btn l" onclick="window.open('https://www.youtube.com/watch?v=${a.yt}&t=${a.st}s','_blank')">在 YouTube 開啟 ↗</button></div></div></div>`}
+ else if(s.t==="web"){const U=s.url||GAME,T=s.title||"台灣金曲猜歌",Q=s.qr||"qr-pop-song-guess.svg",L=s.lead||"選一組年代，<b>聽前奏猜歌名</b>，知道就舉手唱出來！<br>15 組・300 首<br>台語・國語・鄧麗君・鳳飛飛";h=`<span class="tag">🎶 主活動・${T}</span><div class="webf"><iframe data-src="${U}" title="${T}" allow="autoplay; fullscreen"></iframe><div class="side"><div class="lead" style="font-size:34px;margin:0">${L}</div><button class="btn" style="font-size:34px;padding:16px;background:var(--red);color:#fff" onclick="window.open('${U}','_blank')">開新視窗玩 ↗</button><a class="qrbox" href="${U}" target="_blank" rel="noopener"><img src="${Q}" alt="QR code"><b>掃我回家玩</b></a></div></div>`}
+ else if(s.t==="warmsec"){d.classList.add("sec");d.style.setProperty("--c","#B5413B");h=`<div class="ic">💃</div><div class="no">開場律動</div><div class="nm">先動一動，打起精神！</div><div class="how">三首歌，坐著跟著拍手、踏步、比手語</div><div class="br">🎵 哈囉　🎵 等一下　🎵 我們都是一家人</div>`}
+ else if(s.t==="yt"){h=`<span class="tag">💃 開場律動・${s.singer}〈${s.song}〉</span><div class="ytf"><div class="v" data-yt="${s.yt}"><img src="https://i.ytimg.com/vi/${s.yt}/hqdefault.jpg" alt=""><div class="pl">▶</div></div><div class="mv">${s.mv.map(x=>`<div>${x}</div>`).join("")}<button class="btn" style="font-size:30px;padding:14px;background:#fff;color:var(--navy);border:3px solid var(--navy)" onclick="window.open('https://www.youtube.com/watch?v=${s.yt}','_blank')">在 YouTube 開啟 ↗</button></div></div>`}
+ else if(s.t==="missions"){h=`<span class="tag">🕵️ 偵探社今天的任務</span><h1>唱老歌，其實大腦<em>四個地方</em>都在忙</h1><div class="g4">${M.map(m=>`<div class="mc" style="--c:${m.c}"><div class="no">${m.no}</div><div class="ic">${m.ic}</div><div class="nm">${m.nm}</div><div class="how">${m.how}</div><div class="br">🧠 ${m.br}</div></div>`).join("")}</div>`}
+ else if(s.t==="rules"){h=`<span class="tag">📋 偵探守則</span><h1>四個手勢，大家一起來</h1><div class="g2x2">${[["🙋","知道就舉手","聽到熟悉的歌，直接唱出來！"],["☝️","比手指 1・2・3","選答案，用手指頭告訴我"],["🔍","喊「有鬼！」","看到歌詞怪怪的，馬上喊出來"],["😄","答錯笑一笑","猜錯也沒關係，有動腦就贏"]].map(r=>`<div class="rule"><div class="ic">${r[0]}</div><div><b>${r[1]}</b><span>${r[2]}</span></div></div>`).join("")}</div>`}
+ else if(s.t==="sec"){const m=M[s.m];d.classList.add("sec");d.style.setProperty("--c",m.c);h=`<div class="ic">${m.ic}</div><div class="no">${m.no}</div><div class="nm">${m.nm}</div><div class="how">${m.how}</div><div class="br">🧠 ${m.br}</div>`}
+ else if(s.t==="guess"){h=`<div class="qtop"><span class="tag">🎵 任務一・聽歌猜歌名</span></div><h1>這是哪一首歌？比手指 1・2・3</h1>${playRow(s,i)}<div class="opts">${s.opts.map((o,k)=>`<div class="opt" data-k="${k}"><span class="n">${k+1}</span>${o}</div>`).join("")}</div>${infoBox(s)}`}
+ else if(s.t==="spot"){h=`<div class="qtop"><span class="tag">🔍 任務二・錯字偵查</span></div><h1>歌詞裡藏了<em>一個錯</em>，是哪裡？</h1>${playRow(s,i)}<div class="lyric">${s.lines.map((ln,a)=>`<div class="ln">${ln.map((w,b)=>`<span class="ch" data-a="${a}" data-b="${b}">${w}</span>`).join("")}</div>`).join("")}</div>${infoBox(s)}`}
+ else if(s.t==="pick"){h=`<div class="qtop"><span class="tag">🧩 任務三・歌詞三選一</span></div><h1>空格裡應該是哪一個？</h1>${playRow(s,i)}<div class="fillline" style="margin:6px 0 22px">${s.pre}<span class="blank">？</span>${s.post}</div><div class="opts">${s.opts.map((o,k)=>`<div class="opt" data-k="${k}"><span class="n">${k+1}</span>${o}</div>`).join("")}</div><div class="reveal"><button class="btn sec2 elim">🧩 先排除一個</button></div>${infoBox(s)}`}
+ else if(s.t==="sing"){const tok=x=>[...x].map(c=>`<span class="kc">${c}</span>`).join("");h=`<div class="qtop"><span class="tag">🎤 任務四・關鍵字接唱</span></div><h1>跟著跳動的字唱，停下來的地方<em>大家接唱</em>！</h1><div class="play"><button class="btn kgo">▶ 音樂＋歌詞開始</button><span class="tip">速度</span><button class="btn yt spd" data-v="650">慢</button><button class="btn yt spd" data-v="480">中</button><button class="btn yt spd" data-v="340">快</button><button class="btn yt" onclick="window.open('${yt(s)}','_blank')">YouTube ↗</button></div><div class="lyric"><div class="fillline kline">${tok(s.pre)}<span class="blank" data-w="${s.word}">${"＿".repeat([...s.word].length)}</span>${tok(s.post)}</div></div><div class="reveal"><button class="btn rv">🎤 揭曉答案</button></div>${infoBox(s)}`}
+ else if(s.t==="recap"){h=`<span class="tag">🏆 偵探社結案報告</span><h1>今天全場拿到 <em><span class="stc">0</span> 顆星</em>！</h1><div class="g4">${M.map(m=>`<div class="mc" style="--c:${m.c}"><div class="ic">${m.ic}</div><div class="nm">${m.nm}</div><div class="br">🧠 ${m.br}</div></div>`).join("")}</div><div class="lead" style="margin:22px 0 0;text-align:center">回家作業：<b>每天唱一首老歌</b>，唱給家人聽，或跟孫子一起玩猜歌！</div>`}
+ else if(s.t==="end"){h=`<span class="tag">🙏 謝謝大家</span><h1>歡迎加入粉專，下次再一起動動腦！</h1><div class="end"><a class="qrbox" href="${FB}" target="_blank" rel="noopener"><img src="qr-fb.svg" alt="粉專 QR code"><b>鍾孟修Matt-職能治療師 粉專</b><p>按讚・追蹤・分享<br>每天都有教案與衛教</p><span class="go">點我前往粉專 ↗</span></a><div class="recap"><div class="big-star">今天的大腦偵探</div><div>🎵 聽歌猜歌名 <b>記憶</b></div><div>🔍 錯字偵查 <b>專注</b></div><div>🧩 三選一 <b>推理</b></div><div>🎤 關鍵字接唱 <b>說出來</b></div><div class="big-star" style="font-size:44px">💬 討論區留言：<br>今天最有感覺的是哪一首？</div></div><a class="qrbox" href="${GAME}" target="_blank" rel="noopener"><img src="qr-pop-song-guess.svg" alt="猜歌網頁 QR code"><b>回家也能玩<br>台灣金曲猜歌 300 首</b><p>台語、國語、鄧麗君、鳳飛飛</p><span class="go" style="background:var(--navy)">點我開始猜歌 ↗</span></a></div>`}
+ d.innerHTML=h;d.dataset.i=i;el.appendChild(d);
+});
+// audio
+const au=new Audio();let playingI=-1,raf=0;
+function stopAu(){au.pause();document.querySelectorAll(".pbtn").forEach(b=>{b.classList.remove("on");b.textContent="▶ 播放音樂"});playingI=-1;cancelAnimationFrame(raf)}
+function tick(){if(playingI<0)return;const b=document.getElementById("bar"+playingI);if(b&&au.duration)b.style.width=(au.currentTime/au.duration*100)+"%";raf=requestAnimationFrame(tick)}
+au.onended=stopAu;
+document.addEventListener("click",e=>{
+ const pb=e.target.closest(".pbtn");
+ if(pb){const i=+pb.dataset.i,s=S[i];if(playingI===i){stopAu();return}stopAu();const u=PV[s.id];if(!u){pop("🎧","找不到試聽音樂","請按「在 YouTube 找這首」，或由講師清唱");return}au.src=u;au.play().catch(()=>pop("🎧","無法播放","請檢查網路，或改用 YouTube"));playingI=i;pb.classList.add("on");pb.textContent="⏸ 暫停";tick();return}
+ const yv=e.target.closest(".ytf .v");
+ if(yv&&!yv.querySelector("iframe")){yv.innerHTML=`<iframe src="https://www.youtube.com/embed/${yv.dataset.yt}?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;return}
+ const el2=e.target.closest(".elim");
+ if(el2){const sl=el2.closest(".slide"),s=S[+sl.dataset.i];const w=[0,1,2].filter(k=>k!==s.ans&&!sl.querySelector(`.opt[data-k="${k}"]`).classList.contains("x"));if(w.length>1){const o=sl.querySelector(`.opt[data-k="${w[0]}"]`);o.classList.add("x");o.style.opacity=.3;o.style.textDecoration="line-through";el2.style.display="none"}return}
+ const sb=e.target.closest(".hintb,.nameb,.sopt,.replay");
+ if(sb){const sl=sb.closest(".slide"),a=STARS[S[+sl.dataset.i].k];
+  if(sb.classList.contains("hintb")){sl.querySelector(".hints").style.display="flex";return}
+  if(sb.classList.contains("nameb")){sl.querySelector(".nmtag").classList.add("on");sl.querySelector(".who").innerHTML=`<em style="font-style:normal;color:var(--red)">${a.n}</em> 唱過哪一首？`;sl.querySelector(".hints").style.display="none";sl.querySelector(".r1").style.display="none";sl.querySelector(".opts").style.display="grid";return}
+  const playV=()=>{const v=sl.querySelector(".vid");v.innerHTML=`<iframe src="https://www.youtube.com/embed/${a.yt}?autoplay=1&start=${a.st}&end=${a.st+30}&rel=0&playsinline=1" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;v.classList.add("on");sl.querySelector(".r2").style.display="flex"};
+  if(sb.classList.contains("replay")){playV();return}
+  if(sl.dataset.done)return;sl.dataset.done=1;const k=+sb.dataset.k,ans=a.opts.indexOf(a.song);
+  sl.querySelectorAll(".sopt").forEach(o=>o.classList.add(+o.dataset.k===ans?"ok":"no"));sb.classList.add("pick");
+  if(k===ans)star();
+  setTimeout(()=>{sl.querySelectorAll(".sopt").forEach(o=>{if(+o.dataset.k!==ans)o.style.display="none"});sl.querySelector(".stg").classList.add("done");sl.querySelector(".who").innerHTML=`${k===ans?"🎉 答對了！":"💡 答案是"}〈${a.song}〉`;playV()},800);return}
+ const op=e.target.closest(".opt");
+ if(op){const sl=op.closest(".slide"),s=S[+sl.dataset.i];if(sl.dataset.done)return;sl.dataset.done=1;const k=+op.dataset.k;const ans=s.t==="guess"?s.opts.indexOf(s.song):s.ans;
+  sl.querySelectorAll(".opt").forEach(o=>{const kk=+o.dataset.k;o.classList.add(kk===ans?"ok":"no")});op.classList.add("pick");
+  if(s.t==="pick"){const bl=sl.querySelector(".blank");bl.textContent=s.opts[ans]}
+  setTimeout(()=>{if(k===ans){star();pop("🎉","答對了！",`${s.t==="guess"?"《"+s.song+"》":"「"+s.pre+s.opts[ans]+s.post+"」"}`)}else pop("💡",`答案是「${s.t==="guess"?s.song:s.opts[ans]}」`,"沒關係，再聽一次就記住了！");sl.querySelector(".info").classList.add("on")},700);return}
+ const ch=e.target.closest(".ch");
+ if(ch){const sl=ch.closest(".slide"),s=S[+sl.dataset.i];if(sl.dataset.done)return;const a=+ch.dataset.a,b=+ch.dataset.b;
+  if(a===s.bad[0]&&b===s.bad[1]){sl.dataset.done=1;ch.classList.add("bad");ch.innerHTML+=`<span class="fix">✔ ${s.fix}</span>`;star();setTimeout(()=>{pop("🕵️","抓到了！有鬼！",`「${ch.textContent.replace("✔ "+s.fix,"")}」應該是「${s.fix}」`);sl.querySelector(".info").classList.add("on")},700)}
+  else{ch.classList.add("miss");setTimeout(()=>ch.classList.remove("miss"),900)}return}
+ const sp=e.target.closest(".spd");
+ if(sp){const sl=sp.closest(".slide");sl.dataset.spd=sp.dataset.v;sl.querySelectorAll(".spd").forEach(b=>b.classList.toggle("sel",b===sp));return}
+ const kg=e.target.closest(".kgo");
+ if(kg){karaoke(kg.closest(".slide"));return}
+ const rv=e.target.closest(".rv");
+ if(rv){const sl=rv.closest(".slide"),bl=sl.querySelector(".blank");if(sl.dataset.done)return;sl.dataset.done=1;bl.textContent=bl.dataset.w;bl.classList.remove("sing");star();if(sl._resume)sl._resume();setTimeout(()=>{pop("🎤","一起唱！",`「${S[+sl.dataset.i].pre}${bl.dataset.w}${S[+sl.dataset.i].post}」`);sl.querySelector(".info").classList.add("on")},600);return}
+ if(e.target.closest("#pop"))document.getElementById("pop").classList.remove("on");
+});
+let kTimer=0;
+function karaoke(sl){const s=S[+sl.dataset.i];clearTimeout(kTimer);stopAu();
+ const kcs=[...sl.querySelectorAll(".kline .kc, .kline .blank")];kcs.forEach(x=>x.classList.remove("on","done"));
+ const u=PV[s.id];if(u){au.src=u;au.currentTime=0;au.play().catch(()=>{});playingI=+sl.dataset.i}
+ const ms=()=>+(sl.dataset.spd||480);let j=0;
+ const step=()=>{if(!sl.classList.contains("on"))return;if(j>0&&kcs[j-1].classList.contains("kc")){kcs[j-1].classList.remove("on");kcs[j-1].classList.add("done")}
+  if(j>=kcs.length){setTimeout(()=>au.pause(),1500);return}
+  const x=kcs[j];
+  if(x.classList.contains("blank")){if(!sl.dataset.done){au.pause();x.classList.add("sing");sl._resume=()=>{sl._resume=null;j++;if(u)au.play().catch(()=>{});kTimer=setTimeout(step,ms())};return}j++;step();return}
+  x.classList.add("on");j++;kTimer=setTimeout(step,ms())};
+ setTimeout(step,1200)}
+function pop(e,h,d){const p=document.getElementById("pop");p.querySelector(".e").textContent=e;p.querySelector(".h").textContent=h;p.querySelector(".d").textContent=d;p.classList.add("on")}
+let stars=0;function star(){stars++;document.getElementById("st").textContent=stars;document.querySelectorAll(".stc").forEach(x=>x.textContent=stars)}
+document.getElementById("plus").onclick=star;
+// nav
+let cur=0;const slides=[...document.querySelectorAll(".slide")];
+function go(n){n=Math.max(0,Math.min(slides.length-1,n));stopAu();clearTimeout(kTimer);slides[cur].querySelectorAll(".vid").forEach(v=>{v.innerHTML="";v.classList.remove("on")});slides[cur].querySelectorAll(".ytf .v").forEach(v=>{if(v.querySelector("iframe"))v.innerHTML=`<img src="https://i.ytimg.com/vi/${v.dataset.yt}/hqdefault.jpg" alt=""><div class="pl">▶</div>`});document.getElementById("pop").classList.remove("on");slides[cur].classList.remove("on");cur=n;slides[cur].classList.add("on");slides[cur].querySelectorAll("iframe[data-src]").forEach(f=>{if(!f.src)f.src=f.dataset.src});document.getElementById("pg").textContent=(cur+1)+" / "+slides.length;document.getElementById("notes").innerHTML="🎙️ 講師提示："+(S[cur].note||"");history.replaceState(null,"","#"+(cur+1))}
+document.getElementById("prev").onclick=()=>go(cur-1);document.getElementById("next").onclick=()=>go(cur+1);
+document.getElementById("nt").onclick=()=>document.getElementById("notes").classList.toggle("on");
+document.getElementById("fs").onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="PageDown"||e.key===" "){e.preventDefault();go(cur+1)}else if(e.key==="ArrowLeft"||e.key==="PageUp")go(cur-1);else if(e.key==="n"||e.key==="N")document.getElementById("nt").click();else if(e.key==="f"||e.key==="F")document.getElementById("fs").click();else if(e.key==="Escape")document.getElementById("pop").classList.remove("on")});
+function fit(){const st=document.getElementById("stage");const k=Math.min(innerWidth/1600,innerHeight/900);st.style.transform=`scale(${k})`}
+addEventListener("resize",fit);fit();
+go(Math.max(0,(parseInt(location.hash.slice(1))||1)-1));
+</script>
+</body>
+</html>
